@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from agentlens_core.intent import Event, Scenario, Turn, states
+from multiturnlens_core.intent import Event, Scenario, Turn, states
 
 FAMILIES = [
     ("budget", "预算下调", "dev", "困难"),

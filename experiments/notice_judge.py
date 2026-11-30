@@ -3,9 +3,9 @@ import hashlib
 import json
 import uuid
 
-from agentlens_core.engine import DEFAULT, evaluate_turn
-from agentlens_core.intent import Scenario
-from agentlens_core.storage import ROOT, init
+from multiturnlens_core.engine import DEFAULT, evaluate_turn
+from multiturnlens_core.intent import Scenario
+from multiturnlens_core.storage import ROOT, init
 
 # Round, proposed assistant reply, expected (request/memory, unconfirmed time).
 CONTROLS = [

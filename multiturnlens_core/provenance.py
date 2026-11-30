@@ -1,10 +1,10 @@
 import hashlib
 from pathlib import Path
-from agentlens_core.storage import ROOT
+from multiturnlens_core.storage import ROOT
 
 
 def engine_digest():
-    folders = ("agentlens_core", "adapters", "backend")
+    folders = ("multiturnlens_core", "adapters", "backend")
     sha = hashlib.sha256()
     for folder in folders:
         for p in sorted((ROOT / folder).glob("*.py")):

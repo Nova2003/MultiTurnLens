@@ -13,10 +13,10 @@ from uuid import uuid4
 import httpx
 
 from adapters.model import call, config, json_object
-from agentlens_core.audit import JUDGE_SYSTEM, blind_judge_input, calibration_metrics, hybrid_judge
-from agentlens_core.engine import DEFAULT, aggregate, run_sync
-from agentlens_core.intent import Scenario, visible
-from agentlens_core.storage import ROOT, db, init
+from multiturnlens_core.audit import JUDGE_SYSTEM, blind_judge_input, calibration_metrics, hybrid_judge
+from multiturnlens_core.engine import DEFAULT, aggregate, run_sync
+from multiturnlens_core.intent import Scenario, visible
+from multiturnlens_core.storage import ROOT, db, init
 
 IDS = ("revision-01", "group-01", "resume-01")
 METHODS = ("rule", "llm", "hybrid")
@@ -44,7 +44,7 @@ def save_json(path, data):
 
 
 def source_hashes():
-    paths = ["agentlens_core/audit.py", "agentlens_core/intent.py", "agentlens_core/engine.py",
+    paths = ["multiturnlens_core/audit.py", "multiturnlens_core/intent.py", "multiturnlens_core/engine.py",
              "adapters/travel.py", "adapters/model.py", "datasets/travel-v1.json", "experiments/simulator_study.py"]
     return {name: sha((ROOT / name).read_bytes()) for name in paths}
 
@@ -153,7 +153,7 @@ def execute(output_dir):
     if (output_dir / "simulator_summary.json").exists():
         output_dir = output_dir / run
         output_dir.mkdir()
-    os.environ["AGENTLENS_DB"] = str(ROOT / "runtime" / "simulator-study.sqlite")
+    os.environ["MULTITURNLENS_DB"] = str(ROOT / "runtime" / "simulator-study.sqlite")
     init()
     base, alias = config("simulator", "local")
     with httpx.Client(timeout=10, trust_env=False) as client:
@@ -216,7 +216,7 @@ def execute(output_dir):
 def pilot(output_dir):
     """One development-only comparison; never change the held-out E2/E3 evidence."""
     output_dir.mkdir(exist_ok=True, parents=True)
-    os.environ["AGENTLENS_DB"] = str(ROOT / "runtime" / "simulator-study.sqlite")
+    os.environ["MULTITURNLENS_DB"] = str(ROOT / "runtime" / "simulator-study.sqlite")
     init()
     run = "local-format-" + uuid4().hex
     if (output_dir / "simulator_pilot_summary.json").exists():

@@ -4,7 +4,7 @@ from collections import defaultdict, deque
 import hashlib
 import json
 import statistics
-from agentlens_core.engine import outcome
+from multiturnlens_core.engine import outcome
 
 
 def identity(case):

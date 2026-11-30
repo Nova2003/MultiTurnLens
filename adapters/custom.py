@@ -1,12 +1,12 @@
 """Opt-in adapter for a trusted local Python package selected by the project owner."""
 
 import importlib
-import os
+from multiturnlens_core.storage import workspace_env
 import re
 
 
 def configured():
-    spec = os.getenv("AGENTLENS_CUSTOM_ADAPTER", "")
+    spec = workspace_env("MULTITURNLENS_CUSTOM_ADAPTER", "")
     return (
         spec
         if re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9.]*:[a-zA-Z_][a-zA-Z_0-9]*", spec)
@@ -17,7 +17,7 @@ def configured():
 def reply(user, history):
     spec = configured()
     if not spec:
-        raise ValueError("请先设置已审核的本地 AGENTLENS_CUSTOM_ADAPTER")
+        raise ValueError("请先设置已审核的本地 MULTITURNLENS_CUSTOM_ADAPTER")
     module, name = spec.split(":")
     try:
         fn = getattr(importlib.import_module(module), name)

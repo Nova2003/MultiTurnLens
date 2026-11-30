@@ -532,7 +532,7 @@ function ScenarioEditor({ c,initial }: Props & {initial?:Data}) {
           />
         </label>
         <button
-          onClick={() => download("agentlens-scenarios.json", c.scenarios)}
+          onClick={() => download("multiturnlens-scenarios.json", c.scenarios)}
         >
           <ArrowDownToLine size={15} />
           导出 {c.scenarios.length} 个场景
@@ -1195,7 +1195,7 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
           {usesProjectBilling && est && (
             <div>
               <p>{est.key_configured ? "密钥已配置" : "请在项目 .env 中填写 DEEPSEEK_API_KEY"} · 项目总额度 {est.cap === null ? "不限额" : "¥" + est.cap}。</p>
-              {est.cap !== null && est.cap <= 0 && <p>要启用付费调用，请在 .env 中将 AGENTLENS_TOTAL_CNY 设为你愿意使用的金额。</p>}
+              {est.cap !== null && est.cap <= 0 && <p>要启用付费调用，请在 .env 中将 MULTITURNLENS_TOTAL_CNY 设为你愿意使用的金额。</p>}
               <button className="link" onClick={() => setCheck(n => n + 1)}>重新读取配置</button>
             </div>
           )}
@@ -2498,7 +2498,7 @@ function PairCompare({ c }: { c: Ctx }) {
           .map((v:Data,idx:number)=><li key={idx}>{v.title}</li>)}</ul></div>)}
       </details>}
       <JsonDetails title="查看比较参数、时延与用量" data={data}/>
-      <button onClick={()=>download("agentlens-regression-"+left+"-"+right+".json",data)}><ArrowDownToLine size={15}/> 导出配对报告</button>
+      <button onClick={()=>download("multiturnlens-regression-"+left+"-"+right+".json",data)}><ArrowDownToLine size={15}/> 导出配对报告</button>
     </>}
   </Box>;
 }

@@ -71,10 +71,18 @@ function readLocation() {
     turn: Math.max(0, parseInt(params.get("turn") || "", 10) || 0),
   };
 }
+function savedSelection(key: string) {
+  const current = "multiturnlens." + key;
+  const saved = localStorage.getItem(current);
+  if (saved !== null) return saved;
+  const legacy = localStorage.getItem("agentlens." + key);
+  if (legacy !== null) localStorage.setItem(current, legacy);
+  return legacy;
+}
 function Main() {
   const [entry] = useState(readLocation);
   const [page, setPage] = useState<string>(entry.page),
-    [requestedProject, setProject] = useState(entry.project || localStorage.getItem("agentlens.project") || "travel"),
+    [requestedProject, setProject] = useState(entry.project || savedSelection("project") || "travel"),
     [rev, bump] = useState(0),
     [tick, T] = useState(0),
     [selected, S] = useState(entry.run),
@@ -96,9 +104,9 @@ function Main() {
   const [productSelection, setProductSelection] = useState<Record<string,string>>({});
   function rememberProduct(id:string) {
     setProductSelection(prev => ({...prev,[project]:id}));
-    localStorage.setItem("agentlens.product."+project,id);
+    localStorage.setItem("multiturnlens.product."+project,id);
   }
-  useEffect(() => {if (project) localStorage.setItem("agentlens.project",project); setPick([]);},[project]);
+  useEffect(() => {if (project) localStorage.setItem("multiturnlens.project",project); setPick([]);},[project]);
   function openProject(id: string) {
     setProject(id); setPage("overview"); U(false); I(0); setRound(0); S("");
     history.replaceState(null, "", id ? "#overview?project=" + encodeURIComponent(id) : "#overview");
@@ -189,7 +197,7 @@ function Main() {
   const c: Ctx = {
     project,
     products: products.data || [],
-    product: productSelection[project] || localStorage.getItem("agentlens.product."+project) || "",
+    product: productSelection[project] || savedSelection("product."+project) || "",
     chooseProduct: rememberProduct,
     runs: rq.data || [],
     scenarios: sq.data || [],
@@ -224,7 +232,7 @@ function Main() {
           <i>
             <Aperture size={28} />
           </i>
-          AgentLens
+          MultiTurnLens
         </div>
         <div className="project-switch">
           <span className="project-icon">

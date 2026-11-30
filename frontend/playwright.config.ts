@@ -17,7 +17,7 @@ export default defineConfig({
     viewport: { width: 1440, height: 960 },
     launchOptions: {
       executablePath:
-        process.env.AGENTLENS_CHROME ||
+        process.env.MULTITURNLENS_CHROME || process.env.AGENTLENS_CHROME ||
         (existsSync(cached) ? cached : undefined),
     },
   },
@@ -27,11 +27,11 @@ export default defineConfig({
     url: "http://127.0.0.1:8766/api/projects",
     reuseExistingServer: false,
     env: {
-      AGENTLENS_DB: join(
+      MULTITURNLENS_DB: join(
         process.cwd(),
         "../runtime/qa-" + Date.now() + ".sqlite",
       ),
-      AGENTLENS_TOTAL_CNY: "0",
+      MULTITURNLENS_TOTAL_CNY: "0",
     },
   },
 });

@@ -11,7 +11,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from adapters.model import BudgetStop, setting
-from agentlens_core.storage import db, dbpath, dump
+from multiturnlens_core.storage import db, dbpath, dump
 
 BUILTINS = [
     {

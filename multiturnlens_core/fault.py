@@ -1,5 +1,5 @@
-from agentlens_core.intent import Scenario, Turn, Event, signature, states, visible
-from agentlens_core.engine import run_sync
+from multiturnlens_core.intent import Scenario, Turn, Event, signature, states, visible
+from multiturnlens_core.engine import run_sync
 
 
 def materialize(case, turns, suffix):

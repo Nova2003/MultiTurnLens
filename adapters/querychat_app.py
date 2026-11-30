@@ -34,7 +34,7 @@ def serve(deepseek, port, launch_browser=True):
     with nullcontext() if deepseek else model_endpoint() as endpoint:
         if deepseek:
             from adapters.querychat_deepseek import deepseek_chat
-            from agentlens_core.storage import init
+            from multiturnlens_core.storage import init
 
             init()
             provider = deepseek_chat("deepseek-flash", "querychat-web-" + uuid4().hex)

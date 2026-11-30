@@ -2,21 +2,21 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 import httpx
 from adapters import model
-from agentlens_core.storage import db, init
-from agentlens_core.engine import DEFAULT
+from multiturnlens_core.storage import db, init
+from multiturnlens_core.engine import DEFAULT
 
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
-    monkeypatch.setenv("AGENTLENS_DB", str(tmp_path / "guard.sqlite"))
+    monkeypatch.setenv("MULTITURNLENS_DB", str(tmp_path / "guard.sqlite"))
     init()
-    monkeypatch.setenv("AGENTLENS_TOTAL_CNY", "0.1")
+    monkeypatch.setenv("MULTITURNLENS_TOTAL_CNY", "0.1")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "test-transport-only")
     return {**DEFAULT, "budget": 0.1, "retries": 0}
 
 
 def test_zero_before_transport(setup, monkeypatch):
-    monkeypatch.setenv("AGENTLENS_TOTAL_CNY", "0")
+    monkeypatch.setenv("MULTITURNLENS_TOTAL_CNY", "0")
     with pytest.raises(model.BudgetStop):
         model.call("agent", [], setup, "x", "api")
     with db() as c:
@@ -123,7 +123,7 @@ def test_compatible_response_accounting(setup, monkeypatch):
 
 
 def test_explicit_unlimited_keeps_usage_and_optional_per_run_cap(setup, monkeypatch):
-    monkeypatch.setenv("AGENTLENS_TOTAL_CNY", "unlimited")
+    monkeypatch.setenv("MULTITURNLENS_TOTAL_CNY", "unlimited")
     monkeypatch.setenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
     model.reserve("free-of-cap", "agent", "deepseek-flash", 0, 1000000, {}, False)
     with pytest.raises(model.BudgetStop):

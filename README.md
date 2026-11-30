@@ -1,6 +1,6 @@
-# AgentLens
+# MultiTurnLens
 
-AgentLens 用一段会变化的对话来测试产品。比如第一轮约好周日开会，第二轮换地点，第三轮只把收件人换回最早那群人。最后看产品写出的通知，能不能同时保住周日、新地点和正确的收件人。
+MultiTurnLens 用一段会变化的对话来测试产品。比如第一轮约好周日开会，第二轮换地点，第三轮只把收件人换回最早那群人。最后看产品写出的通知，能不能同时保住周日、新地点和正确的收件人。
 
 工作台内置 100 道通用业务对话模板。可以按话题选一组、再按压力方式筛选，也能导入自己的剧本。每次运行都有逐轮记录，可以对照用户原话、产品回答和判定依据，复核有争议的结果，或比较两次运行的共同题目。
 
@@ -13,7 +13,7 @@ macOS 或 Linux，准备 Python 3.13 或 3.14、Node.js 22.12 或更新版本和
 ./scripts/start.sh
 ```
 
-打开 [本机工作台](http://127.0.0.1:8765/)。如果端口已被占用，运行 `AGENTLENS_PORT=8770 ./scripts/start.sh`，再打开 [8770 端口的工作台](http://127.0.0.1:8770/)。按 Ctrl+C 停止。
+打开 [本机工作台](http://127.0.0.1:8765/)。如果端口已被占用，运行 `MULTITURNLENS_PORT=8770 ./scripts/start.sh`，再打开 [8770 端口的工作台](http://127.0.0.1:8770/)。按 Ctrl+C 停止。
 
 ## 第一次试用
 
@@ -38,4 +38,4 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-核心代码位于 `backend/`、`agentlens_core/`、`adapters/` 和 `frontend/`，剧本在 `datasets/`。第三方航空模拟基准的固定版本、使用方法和上游 MIT 许可见 [航空适配器](benchmarks/tau2_airline/README.md) 和 [上游许可证](benchmarks/tau2_airline/upstream/LICENSE)。QueryChat、AIChat 等可选集成需要另行准备相应产品或服务。
+核心代码位于 `backend/`、`multiturnlens_core/`、`adapters/` 和 `frontend/`，剧本在 `datasets/`。第三方航空模拟基准的固定版本、使用方法和上游 MIT 许可见 [航空适配器](benchmarks/tau2_airline/README.md) 和 [上游许可证](benchmarks/tau2_airline/upstream/LICENSE)。QueryChat、AIChat 等可选集成需要另行准备相应产品或服务。

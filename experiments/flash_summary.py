@@ -12,7 +12,7 @@ import duckdb
 import pandas as pd
 from querychat.data import tips, titanic
 
-from agentlens_core.storage import db
+from multiturnlens_core.storage import db
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports/flash-multiturn"

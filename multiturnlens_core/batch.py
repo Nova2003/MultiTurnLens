@@ -2,7 +2,7 @@
 import re
 from collections import Counter
 
-from agentlens_core.intent import JudgmentDimension, Scenario, states, visible
+from multiturnlens_core.intent import JudgmentDimension, Scenario, states, visible
 
 
 def prepare_cases(bodies):

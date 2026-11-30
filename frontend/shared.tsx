@@ -12,7 +12,7 @@ export async function api(path: string, body?: unknown) {
           body: JSON.stringify(body),
         },
   ).catch((error) => {
-    if (error instanceof TypeError) throw Error("无法连接到 AgentLens 本地服务，请确认服务已启动后重试。");
+    if (error instanceof TypeError) throw Error("无法连接到 MultiTurnLens 本地服务，请确认服务已启动后重试。");
     throw error;
   });
   let data;

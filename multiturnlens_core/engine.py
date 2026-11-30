@@ -4,14 +4,14 @@ import time
 from collections import Counter
 from adapters import travel
 from adapters.model import call, call_with_receipt, json_object
-from agentlens_core.audit import (
+from multiturnlens_core.audit import (
     JUDGE_SYSTEM,
     audit_simulator,
     blind_judge_input,
     hybrid_judge,
     grade_dimensions,
 )
-from agentlens_core.intent import states, visible
+from multiturnlens_core.intent import states, visible
 
 DEFAULT = {
     "agent": "T0",

@@ -3,9 +3,9 @@ from pathlib import Path
 import hashlib
 import json
 from datetime import datetime, timezone
-from agentlens_core.fault import minimize, materialize
-from agentlens_core.engine import DEFAULT
-from agentlens_core.storage import ROOT, db, init
+from multiturnlens_core.fault import minimize, materialize
+from multiturnlens_core.engine import DEFAULT
+from multiturnlens_core.storage import ROOT, db, init
 from datasets.generate import make
 
 
@@ -22,7 +22,7 @@ def main():
     output = {
         "executed_utc": datetime.now(timezone.utc).isoformat(),
         "code_sha256": hashlib.sha256(
-            (ROOT / "agentlens_core/fault.py").read_bytes()
+            (ROOT / "multiturnlens_core/fault.py").read_bytes()
         ).hexdigest(),
         "groups": [],
     }

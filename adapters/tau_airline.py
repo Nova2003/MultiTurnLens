@@ -16,7 +16,7 @@ def available() -> bool:
 
 def _execute(args: list[str]) -> dict:
     if not available():
-        raise RuntimeError("请先在 AgentLens 目录执行 python3 benchmarks/setup_tau.py。")
+        raise RuntimeError("请先在 MultiTurnLens 目录执行 python3 benchmarks/setup_tau.py。")
     result = subprocess.run(
         [str(INTERPRETER), "-I", "-B", str(ROOT / "tau2_airline" / "worker.py"), *args],
         cwd=ROOT, env={"PYTHON_DOTENV_DISABLED": "1", "LANG": "en_US.UTF-8"},

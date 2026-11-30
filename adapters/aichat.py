@@ -12,7 +12,7 @@ from pathlib import Path
 import httpx
 
 from adapters.model import BudgetStop, cap, charge_for, prices, reserve, setting
-from agentlens_core.storage import ROOT, db, dump
+from multiturnlens_core.storage import ROOT, db, dump
 
 MAX_OUTPUT = 600
 OFFICIAL = "https://api.deepseek.com"
@@ -66,7 +66,7 @@ def complete(connection, token, messages, run, budget):
         "max_tokens": MAX_OUTPUT,
         "stream": False,
     }
-    with tempfile.TemporaryDirectory(prefix="agentlens-aichat-") as directory:
+    with tempfile.TemporaryDirectory(prefix="multiturnlens-aichat-") as directory:
         (Path(directory) / "config.yaml").write_text(
             json.dumps(profile, ensure_ascii=False)
         )

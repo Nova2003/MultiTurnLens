@@ -16,20 +16,20 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from adapters import http_product
 from adapters.model import cap, config, json_object, prices, setting
-from agentlens_core.audit import calibration_metrics, grade_dimensions, validate_semantic
-from agentlens_core.engine import DEFAULT, aggregate, evaluate_turn, outcome, run_sync
-from agentlens_core.fault import controls, failure, materialize, minimize
-from agentlens_core.intent import Event, JudgmentDimension, Pressure, Scenario, Topic, states
-from agentlens_core.storage import ROOT, db, dump
-from agentlens_core.batch import prepare_cases, batch_summary
-from agentlens_core.regression import compare, identity
+from multiturnlens_core.audit import calibration_metrics, grade_dimensions, validate_semantic
+from multiturnlens_core.engine import DEFAULT, aggregate, evaluate_turn, outcome, run_sync
+from multiturnlens_core.fault import controls, failure, materialize, minimize
+from multiturnlens_core.intent import Event, JudgmentDimension, Pressure, Scenario, Topic, states
+from multiturnlens_core.storage import ROOT, db, dump
+from multiturnlens_core.batch import prepare_cases, batch_summary
+from multiturnlens_core.regression import compare, identity
 from backend import jobs
 
 # Paid model settings are read on demand, including after the user saves a new key.
 for name, value in dotenv_values(ROOT / ".env").items():
     if (
         value is not None
-        and name != "AGENTLENS_TOTAL_CNY"
+        and name not in {"MULTITURNLENS_TOTAL_CNY", "AGENTLENS_TOTAL_CNY"}
         and not name.startswith(("DEEPSEEK_", "MODEL_"))
     ):
         os.environ.setdefault(name, value)
@@ -43,7 +43,7 @@ async def lifespan(app):
     jobs.stop()
 
 
-app = FastAPI(title="AgentLens", lifespan=lifespan)
+app = FastAPI(title="MultiTurnLens", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -595,7 +595,7 @@ def new_run(job: Job):
 
         if not configured():
             raise ValueError("尚未配置本地自定义适配器")
-    from agentlens_core.provenance import engine_digest
+    from multiturnlens_core.provenance import engine_digest
 
     settings = job.settings.model_dump()
     settings["engine_sha256"] = engine_digest()
@@ -762,7 +762,7 @@ def import_batch(body: TranscriptBatch):
         settings.update(judge="llm", judge_mode=body.judge_mode, max_output=1200,
                         models={"judge": config("judge", body.judge_mode)[1]})
         cases = prepare_cases(cases)
-    from agentlens_core.provenance import engine_digest
+    from multiturnlens_core.provenance import engine_digest
     settings["engine_sha256"] = engine_digest()
     return {"id": jobs.enqueue(body.project, settings, cases, transcripts=transcripts)}
 
@@ -804,7 +804,7 @@ def report(run: str):
         ]
     return JSONResponse(
         d,
-        headers={"Content-Disposition": f'attachment; filename="agentlens-{run}.json"'},
+        headers={"Content-Disposition": f'attachment; filename="multiturnlens-{run}.json"'},
     )
 
 

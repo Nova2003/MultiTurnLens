@@ -2,7 +2,6 @@
 
 import json
 import math
-import os
 import time
 from threading import BoundedSemaphore
 from urllib.parse import urlparse
@@ -10,7 +9,7 @@ from urllib.parse import urlparse
 import httpx
 from dotenv import dotenv_values
 
-from agentlens_core.storage import ROOT, db, dump
+from multiturnlens_core.storage import ROOT, db, dump, workspace_env
 
 
 class ModelError(ValueError):
@@ -23,9 +22,12 @@ class BudgetStop(ModelError):
 
 # Explicit process settings win. Local file edits take effect on the next paid request.
 def setting(name, default=None):
-    if name in os.environ:
-        return os.environ[name]
-    return dotenv_values(ROOT / ".env", interpolate=False).get(name, default)
+    value = workspace_env(name)
+    if value is not None:
+        return value
+    values = dotenv_values(ROOT / ".env", interpolate=False)
+    legacy = name.replace("MULTITURNLENS_", "AGENTLENS_", 1)
+    return values.get(name, values.get(legacy, default))
 
 
 def charge_for(usage, rates):
@@ -95,7 +97,7 @@ def prices(model, mode):
 
 
 def cap():
-    raw = setting("AGENTLENS_TOTAL_CNY", "0").strip()
+    raw = setting("MULTITURNLENS_TOTAL_CNY", "0").strip()
     if raw.lower() == "unlimited":
         if config("agent", "api")[0] != "https://api.deepseek.com":
             raise BudgetStop("unlimited 仅适用于已授权的 DeepSeek 官方地址")

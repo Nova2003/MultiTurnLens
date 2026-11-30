@@ -7,16 +7,16 @@ import platform
 import statistics
 from datetime import datetime, timezone
 from pathlib import Path
-from agentlens_core.engine import DEFAULT, aggregate, run_sync
-from agentlens_core.fault import controls, minimize
-from agentlens_core.storage import ROOT, db, dump, init
+from multiturnlens_core.engine import DEFAULT, aggregate, run_sync
+from multiturnlens_core.fault import controls, minimize
+from multiturnlens_core.storage import ROOT, db, dump, init
 from datasets.generate import build
 
 
 def fingerprint():
     files = sorted(
         p
-        for d in ("adapters", "agentlens_core", "datasets", "experiments")
+        for d in ("adapters", "multiturnlens_core", "datasets", "experiments")
         for p in (ROOT / d).glob("*.py")
     )
     return {

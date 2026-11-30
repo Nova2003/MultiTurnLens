@@ -42,7 +42,7 @@ test("完整测试、诊断、对照和导出", async ({ page }) => {
   await expect(page.locator(".band")).toContainText("通过");
   const dl = page.waitForEvent("download");
   await page.getByRole("link", { name: "导出记录" }).click();
-  expect((await dl).suggestedFilename()).toMatch(/agentlens.*json/);
+  expect((await dl).suggestedFilename()).toMatch(/multiturnlens.*json/);
   expect(errors).toEqual([]);
 });
 test("场景版本、连接、逐轮复核与移动视图", async ({ page, request }) => {

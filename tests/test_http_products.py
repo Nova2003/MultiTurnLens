@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from adapters import http_product
-from agentlens_core.intent import Turn
+from multiturnlens_core.intent import Turn
 from backend.app import app
 
 
@@ -108,7 +108,7 @@ def service():
 
 @pytest.mark.parametrize("protocol", ["messages", "history", "session"])
 def test_general_product_run(tmp_path, monkeypatch, service, protocol):
-    monkeypatch.setenv("AGENTLENS_DB", str(tmp_path / "data.sqlite"))
+    monkeypatch.setenv("MULTITURNLENS_DB", str(tmp_path / "data.sqlite"))
     url, records = service
     with TestClient(app) as api:
         form = {
@@ -193,8 +193,8 @@ def test_general_product_run(tmp_path, monkeypatch, service, protocol):
 @pytest.mark.parametrize(("mode", "style"), [("local", "S2"), ("api", "S1")])
 def test_http_simulator_source_and_delivery(tmp_path, monkeypatch, service, mode, style):
     product_url, received = service
-    monkeypatch.setenv("AGENTLENS_DB", str(tmp_path / "data.sqlite"))
-    monkeypatch.setenv("AGENTLENS_TOTAL_CNY", "5")
+    monkeypatch.setenv("MULTITURNLENS_DB", str(tmp_path / "data.sqlite"))
+    monkeypatch.setenv("MULTITURNLENS_TOTAL_CNY", "5")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "fixture-only")
     monkeypatch.setenv("DEEPSEEK_BASE_URL", "https://simulator.example")
     monkeypatch.setenv("LOCAL_BASE_URL", product_url + "/v1")
@@ -272,9 +272,9 @@ def test_state_evidence_and_plain_replies():
 
 
 def test_uncertain_dispatch_cannot_send_twice(tmp_path, monkeypatch):
-    from agentlens_core.storage import init
+    from multiturnlens_core.storage import init
 
-    monkeypatch.setenv("AGENTLENS_DB", str(tmp_path / "data.sqlite"))
+    monkeypatch.setenv("MULTITURNLENS_DB", str(tmp_path / "data.sqlite"))
     init()
     form = http_product.Registration(
         name="sample", endpoint="http://localhost:8770/chat"
@@ -297,7 +297,7 @@ def test_uncertain_dispatch_cannot_send_twice(tmp_path, monkeypatch):
 
 def test_single_run_model_choice(tmp_path, monkeypatch, service):
     url, records = service
-    monkeypatch.setenv("AGENTLENS_DB", str(tmp_path / "data.sqlite"))
+    monkeypatch.setenv("MULTITURNLENS_DB", str(tmp_path / "data.sqlite"))
     with TestClient(app) as api:
         form = {"name": "fixture", "endpoint": url, "model": "registered-model"}
         saved = api.post("/api/products", json=form).json()
@@ -363,7 +363,7 @@ def test_trial_reports_actionable_connection_errors(status, media, hint):
 
 
 def test_projects_keep_their_own_products_scenarios_and_history(tmp_path, monkeypatch):
-    monkeypatch.setenv("AGENTLENS_DB", str(tmp_path / "projects.sqlite"))
+    monkeypatch.setenv("MULTITURNLENS_DB", str(tmp_path / "projects.sqlite"))
     with TestClient(app) as api:
 
         def new_project(name):
@@ -443,8 +443,8 @@ def test_projects_keep_their_own_products_scenarios_and_history(tmp_path, monkey
 
 def test_simulated_followup_does_not_disclose_the_answer(monkeypatch):
     from pathlib import Path
-    from agentlens_core import engine
-    from agentlens_core.intent import Scenario
+    from multiturnlens_core import engine
+    from multiturnlens_core.intent import Scenario
 
     case = Scenario.model_validate(json.loads(Path("datasets/general-dialogue.json").read_text())[0])
     receipt = {"kind": "model", "reported_model": "fixture"}
@@ -468,8 +468,8 @@ def test_simulated_followup_does_not_disclose_the_answer(monkeypatch):
 @pytest.mark.parametrize("state,quote,verdict", [(True, "换好了", "pass"), (False, "换好了", "fail"),
                                                    (None, "换好了", "review"), (True, "不存在的引文", "review")])
 def test_business_judge_requires_evidence_and_respects_logged_state(monkeypatch, state, quote, verdict):
-    from agentlens_core import engine
-    from agentlens_core.intent import Scenario
+    from multiturnlens_core import engine
+    from multiturnlens_core.intent import Scenario
 
     case = Scenario(id="case", title="换货", family="support", split="dev", difficulty="正常", goal="换货",
                     domain="general", turns=[Turn(text="帮我换货。", expected="告知换货处理情况。", state_field="exchanged", state_value=True)])

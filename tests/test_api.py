@@ -11,8 +11,8 @@ from backend.app import app
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    monkeypatch.setenv("AGENTLENS_DB", str(tmp_path / "api.sqlite"))
-    monkeypatch.setenv("AGENTLENS_TOTAL_CNY", "0")
+    monkeypatch.setenv("MULTITURNLENS_DB", str(tmp_path / "api.sqlite"))
+    monkeypatch.setenv("MULTITURNLENS_TOTAL_CNY", "0")
     original = jobs.evaluate_turn
 
     def observable_turn(*args, **kwargs):
@@ -35,7 +35,7 @@ def await_status(c, id, status):
 
 
 def test_legacy_request_quote_is_rechecked_against_its_own_judge_receipt(client):
-    from agentlens_core.storage import db, dump
+    from multiturnlens_core.storage import db, dump
 
     run = "archived-repair"
     user, reply = "顺便写句感谢语。", "纪师傅，谢谢您！"
@@ -354,7 +354,7 @@ def test_querychat_remote_opt_in_and_archive(client, monkeypatch):
     assert client.post("/api/runs", json=payload).status_code == 403
     monkeypatch.setenv("DEEPSEEK_API_KEY", "fixture-only")
     assert client.post("/api/runs", json=payload).status_code == 403
-    monkeypatch.setenv("AGENTLENS_TOTAL_CNY", "1")
+    monkeypatch.setenv("MULTITURNLENS_TOTAL_CNY", "1")
     assert client.post("/api/runs", json=payload).status_code == 200
     assert submitted[0]["models"] == {"agent": "deepseek-v4-pro"}
     assert "fixture-only" not in str(submitted)
@@ -384,7 +384,7 @@ def test_script_batch_is_atomic_scoped_and_repeatable(client):
 
 def test_historical_batch_scores_each_conversation_in_isolation(client, monkeypatch):
     import json
-    from agentlens_core import engine
+    from multiturnlens_core import engine
 
     observed_history = []
     def judge(role, messages, config, run, mode):
@@ -414,8 +414,8 @@ def test_historical_batch_scores_each_conversation_in_isolation(client, monkeypa
 
 
 def test_public_library_is_opt_in_scoped_and_preserves_project_edits(client):
-    from agentlens_core.intent import Scenario, states, visible
-    from agentlens_core.batch import prepare_cases
+    from multiturnlens_core.intent import Scenario, states, visible
+    from multiturnlens_core.batch import prepare_cases
 
     catalog = client.get("/api/scenario-templates").json()
     assert len({s["id"] for s in catalog}) == len(catalog) >= 100

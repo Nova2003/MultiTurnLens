@@ -49,7 +49,7 @@ export function SampleGuide({
       <details className="sample-handoff">
         <summary>只有聊天网址？向开发者索取接口和样例</summary>
         <p>
-          请查看产品后台的「开发者」或「API」入口。能否从 AgentLens
+          请查看产品后台的「开发者」或「API」入口。能否从 MultiTurnLens
           发起测试，取决于产品方开放的接口和测试权限。
         </p>
         <blockquote>{handoff}</blockquote>

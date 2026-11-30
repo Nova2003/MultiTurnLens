@@ -18,13 +18,15 @@ MODULES = (
 
 
 def run_zhida(questions: list[str], checkout: Path | None = None) -> dict:
+    from multiturnlens_core.storage import workspace_env
+
     if not 1 <= len(questions) <= 20 or not all(isinstance(q, str) and 0 < len(q) <= 3000 for q in questions):
         raise ValueError("请提供 1–20 条合成问题，每条最多 3000 字。")
-    source = checkout or Path(os.getenv("AGENTLENS_ZHIDA_DIR") or Path(__file__).resolve().parents[2] / "zhida-chem")
+    source = checkout or Path(workspace_env("MULTITURNLENS_ZHIDA_DIR") or Path(__file__).resolve().parents[2] / "zhida-chem")
     python = source / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if not python.is_file():
         raise RuntimeError("未找到知答项目的 Python 环境。")
-    with tempfile.TemporaryDirectory(prefix="agentlens-zhida-") as name:
+    with tempfile.TemporaryDirectory(prefix="multiturnlens-zhida-") as name:
         workspace = Path(name)
         for mod in MODULES:
             path = source / f"{mod}.py"
@@ -65,7 +67,7 @@ def _worker():
     with TestClient(app, base_url="https://testserver") as client:
         health = client.get("/api/health")
         health.raise_for_status()
-        client.post("/api/register", json={"username":"agentlens_fixture","password":token_urlsafe(24)}).raise_for_status()
+        client.post("/api/register", json={"username":"multiturnlens_fixture","password":token_urlsafe(24)}).raise_for_status()
         thread_id = None
         for question in json.load(sys.stdin):
             item = {"question":question}

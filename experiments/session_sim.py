@@ -5,8 +5,8 @@ import json
 import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
-from agentlens_core.engine import run_sync, DEFAULT, aggregate
-from agentlens_core.storage import ROOT, db, dump, init
+from multiturnlens_core.engine import run_sync, DEFAULT, aggregate
+from multiturnlens_core.storage import ROOT, db, dump, init
 from datasets.generate import build
 
 
@@ -64,7 +64,7 @@ def main():
         "groups": groups,
         "source_sha256": {
             str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for d in ("agentlens_core", "adapters", "experiments", "datasets")
+            for d in ("multiturnlens_core", "adapters", "experiments", "datasets")
             for p in (ROOT / d).glob("*.py")
         },
         "dataset": "travel-v1",

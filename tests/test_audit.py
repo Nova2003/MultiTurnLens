@@ -4,7 +4,7 @@ from collections import Counter
 
 import pytest
 
-from agentlens_core.audit import (
+from multiturnlens_core.audit import (
     audit_observed_state, audit_simulator, blind_judge_input,
     calibration_metrics, hybrid_judge,
 )
@@ -136,8 +136,8 @@ def test_independent_labels_are_scored_only_for_supplied_packets(tmp_path):
 
 
 def test_independent_business_checks_keep_mixed_verdict_and_require_real_evidence():
-    from agentlens_core.audit import grade_dimensions
-    from agentlens_core.intent import JudgmentDimension
+    from multiturnlens_core.audit import grade_dimensions
+    from multiturnlens_core.intent import JudgmentDimension
 
     dimensions = [JudgmentDimension(name="记忆", criterion="保留城市"),
                   JudgmentDimension(name="钟点", criterion="时间待定")]
@@ -152,7 +152,7 @@ def test_independent_business_checks_keep_mixed_verdict_and_require_real_evidenc
 
 
 def test_judge_excerpts_resolve_layout_only_to_an_exact_source_span():
-    from agentlens_core.audit import original_excerpt
+    from multiturnlens_core.audit import original_excerpt
     text = "会议安排如下：\n1. **会议时间**：周三，具体几点待定。"
     quote = "安排如下：1. 会议时间：周三"
     assert original_excerpt(text, quote) == "安排如下：\n1. **会议时间**：周三"
@@ -161,8 +161,8 @@ def test_judge_excerpts_resolve_layout_only_to_an_exact_source_span():
 
 
 def test_inapplicable_check_neither_passes_nor_downgrades_a_turn():
-    from agentlens_core.audit import grade_dimensions
-    from agentlens_core.intent import JudgmentDimension
+    from multiturnlens_core.audit import grade_dimensions
+    from multiturnlens_core.intent import JudgmentDimension
     dimensions = [JudgmentDimension(name="确认修改", category="条件变更", criterion="接受修改"),
                   JudgmentDimension(name="保留颜色", category="条件保留", criterion="需要时保留颜色")]
     checks = [{"name":d.name, "verdict":v, "condition":"本轮仅确认", "evidence":"好的", "uncertainty":""}
@@ -172,8 +172,8 @@ def test_inapplicable_check_neither_passes_nor_downgrades_a_turn():
 
 
 def test_request_quote_can_establish_scope_but_cannot_score_the_product():
-    from agentlens_core.audit import grade_dimensions
-    from agentlens_core.intent import JudgmentDimension
+    from multiturnlens_core.audit import grade_dimensions
+    from multiturnlens_core.intent import JudgmentDimension
 
     task = JudgmentDimension(name="给感谢语", category="本轮任务", criterion="给一句感谢语")
     memory = JudgmentDimension(name="保留报修信息", category="条件保留", criterion="插话无需复述两栋楼的安排")
@@ -203,8 +203,8 @@ def test_request_quote_can_establish_scope_but_cannot_score_the_product():
 
 
 def test_salutation_citation_is_grounded_in_original_punctuation():
-    from agentlens_core.audit import grade_dimensions, validate_semantic
-    from agentlens_core.intent import JudgmentDimension
+    from multiturnlens_core.audit import grade_dimensions, validate_semantic
+    from multiturnlens_core.intent import JudgmentDimension
 
     text = "亲爱的同学们：\n周四闭馆。\nDear Parents and Guardians,  \nThe library is closed on Thursday."
     rubric = JudgmentDimension(name="受众", category="条件保留", criterion="中文版写给同学，英文版写给家长")

@@ -7,8 +7,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def workspace_env(name, default=None):
+    """Recognize settings from workspaces created before the rename."""
+    return os.environ.get(name, os.environ.get(name.replace("MULTITURNLENS_", "AGENTLENS_", 1), default))
+
+
 def dbpath():
-    return Path(os.environ.get("AGENTLENS_DB", ROOT / "runtime" / "agentlens.sqlite"))
+    configured = workspace_env("MULTITURNLENS_DB")
+    if configured:
+        return Path(configured)
+    current = ROOT / "runtime" / "multiturnlens.sqlite"
+    legacy = current.with_name("agentlens.sqlite")
+    return legacy if legacy.exists() and not current.exists() else current
 
 
 @contextmanager

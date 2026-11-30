@@ -10,7 +10,7 @@ from functools import partial
 
 import httpx
 
-from agentlens_core.storage import ROOT
+from multiturnlens_core.storage import ROOT
 
 RUNTIME = ROOT / "runtime/querychat-eval"
 PYTHON = RUNTIME / "venv/bin/python"

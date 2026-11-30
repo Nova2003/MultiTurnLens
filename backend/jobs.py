@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 
 from adapters.model import BudgetStop
 from adapters.querychat import MODEL as QUERYCHAT_LOCAL_MODEL
-from agentlens_core.engine import evaluate_turn, outcome
-from agentlens_core.intent import Scenario
-from agentlens_core.storage import ROOT, db, dump, init
+from multiturnlens_core.engine import evaluate_turn, outcome
+from multiturnlens_core.intent import Scenario
+from multiturnlens_core.storage import ROOT, db, dump, init
 
 event = threading.Event()
 shutdown = threading.Event()

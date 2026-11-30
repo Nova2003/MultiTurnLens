@@ -6,11 +6,11 @@ import random
 import uuid
 from urllib.request import Request, urlopen
 
-from agentlens_core.batch import prepare_cases
-from agentlens_core.engine import DEFAULT, evaluate_turn
-from agentlens_core.intent import Scenario
-from agentlens_core.provenance import engine_digest
-from agentlens_core.storage import ROOT, db
+from multiturnlens_core.batch import prepare_cases
+from multiturnlens_core.engine import DEFAULT, evaluate_turn
+from multiturnlens_core.intent import Scenario
+from multiturnlens_core.provenance import engine_digest
+from multiturnlens_core.storage import ROOT, db
 
 FIXTURE = ROOT / "experiments/fixtures/pressure-pairs-v1.json"
 OUT = ROOT / "reports/pressure-pairs"

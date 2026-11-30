@@ -123,7 +123,7 @@ def sandbox():
 
 def run_path(title, steps, repeat):
     from adapters.querychat_deepseek import deepseek_chat
-    from agentlens_core.storage import db
+    from multiturnlens_core.storage import db
 
     run = "flash-air-" + uuid4().hex[:12]
     chat = deepseek_chat("deepseek-flash", run, 0)

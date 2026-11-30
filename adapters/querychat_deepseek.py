@@ -1,4 +1,4 @@
-"""QueryChat's OpenAI-compatible client with AgentLens per-request accounting."""
+"""QueryChat's OpenAI-compatible client with MultiTurnLens per-request accounting."""
 
 import json
 from contextlib import contextmanager
@@ -17,7 +17,7 @@ from adapters.model import (
     reserve,
     setting,
 )
-from agentlens_core.storage import db, dump
+from multiturnlens_core.storage import db, dump
 
 
 class DeepSeekProvider(OpenAICompletionsProvider):
@@ -38,12 +38,12 @@ class DeepSeekProvider(OpenAICompletionsProvider):
     def request(self, options):
         key = setting("DEEPSEEK_API_KEY")
         if not key:
-            raise ModelError("请在 AgentLens 的 .env 中填写 DEEPSEEK_API_KEY。")
+            raise ModelError("请在 MultiTurnLens 的 .env 中填写 DEEPSEEK_API_KEY。")
         if config("agent", "api")[0] != self.endpoint:
             raise ModelError("模型地址已更改，请重新打开 DeepSeek 聊天服务或测试任务。")
         authorized = cap()
         if authorized is not None and authorized <= 0:
-            raise BudgetStop("请在 .env 中设置你愿意使用的总额度 AGENTLENS_TOTAL_CNY。")
+            raise BudgetStop("请在 .env 中设置你愿意使用的总额度 MULTITURNLENS_TOTAL_CNY。")
         payload = self._chat_perform_args(**options)
         payload.pop("seed", None)
         payload.pop("extra_headers", None)

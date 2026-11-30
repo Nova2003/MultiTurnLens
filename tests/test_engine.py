@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 import pytest
 from datasets.generate import build, make
-from agentlens_core.intent import Scenario, states, visible, signature
-from agentlens_core.engine import DEFAULT, run_sync, aggregate, evaluate_turn
-from agentlens_core.fault import controls, minimize, materialize, references_resolve
+from multiturnlens_core.intent import Scenario, states, visible, signature
+from multiturnlens_core.engine import DEFAULT, run_sync, aggregate, evaluate_turn
+from multiturnlens_core.fault import controls, minimize, materialize, references_resolve
 from adapters import custom
 
 
@@ -76,12 +76,12 @@ def test_counterfactual_signature_and_references():
 
 
 def test_custom_no_oracle(monkeypatch):
-    monkeypatch.setenv("AGENTLENS_CUSTOM_ADAPTER", "adapters.custom:demo")
+    monkeypatch.setenv("MULTITURNLENS_CUSTOM_ADAPTER", "adapters.custom:demo")
     assert run_sync(make(9, 0), {"mode": "custom"})["result"]["verdict"] == "pass"
 
 
 def test_paired_regression_excludes_different_snapshots():
-    from agentlens_core.regression import compare
+    from multiturnlens_core.regression import compare
 
     case = make(9, 0)
     base = run_sync(case, {"agent": "T0"})
@@ -102,7 +102,7 @@ def test_paired_regression_excludes_different_snapshots():
 
 def test_querychat_count_grading():
     from adapters.querychat import grade
-    from agentlens_core.intent import Scenario
+    from multiturnlens_core.intent import Scenario
 
     cases = json.loads(
         (Path(__file__).parents[1] / "datasets/querychat-titanic.json").read_text()
@@ -128,7 +128,7 @@ def test_querychat_count_grading():
 
 
 def test_batch_excludes_incomplete_and_invalid_conversations_from_product_findings():
-    from agentlens_core.batch import batch_summary
+    from multiturnlens_core.batch import batch_summary
     cases = [{"title":str(i),"turns":[{},{}]} for i in range(4)]
     def turn(n, valid=True):
         return {"n":n,"audit":{"status":"valid" if valid else "review"}, "rule":{},
@@ -143,7 +143,7 @@ def test_batch_excludes_incomplete_and_invalid_conversations_from_product_findin
 
 
 def test_meeting_checks_only_track_user_requirements_even_when_copying_an_old_case():
-    from agentlens_core.batch import prepare_cases
+    from multiturnlens_core.batch import prepare_cases
 
     cases = json.loads((Path(__file__).parents[1] / "datasets/general-dialogue.json").read_text())
     meeting = prepare_cases([cases[1]])[0]

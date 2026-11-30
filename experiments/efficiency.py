@@ -12,9 +12,9 @@ from uuid import uuid4
 
 import httpx
 from adapters import model, travel
-from agentlens_core import engine, fault
-from agentlens_core.intent import Scenario
-from agentlens_core.storage import ROOT, db, init
+from multiturnlens_core import engine, fault
+from multiturnlens_core.intent import Scenario
+from multiturnlens_core.storage import ROOT, db, init
 
 TOKEN_CAP = 6000
 GROUPS = ("fixed", "free", "dynamic", "dynamic_fault")
@@ -138,11 +138,11 @@ def execute(group, cases, cap, ident):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--output", type=Path)
-    output=ap.parse_args().output or Path(mkdtemp(prefix="agentlens-e5-"))
+    output=ap.parse_args().output or Path(mkdtemp(prefix="multiturnlens-e5-"))
     output.mkdir(parents=True,exist_ok=True)
     if any(output.iterdir()):
         raise SystemExit("请使用空目录保存本次试验，避免覆盖已有证据。")
-    os.environ.update({"AGENTLENS_DB":str(ROOT/"runtime"/"efficiency.sqlite"),
+    os.environ.update({"MULTITURNLENS_DB":str(ROOT/"runtime"/"efficiency.sqlite"),
                        "LOCAL_BASE_URL":ENDPOINT,"LOCAL_AGENT_MODEL":"qwen-local","LOCAL_SIMULATOR_MODEL":"qwen-local"})
     init()
     ds=ROOT/"datasets/travel-v1.json"
@@ -154,8 +154,8 @@ def main():
     model_path=ROOT/"runtime/inference/travel.gguf"
     ident=uuid4().hex
     started=datetime.now(timezone.utc).isoformat()
-    files=[ROOT/p for p in ("experiments/efficiency.py","adapters/model.py","adapters/travel.py","agentlens_core/engine.py",
-                            "agentlens_core/fault.py","agentlens_core/intent.py","agentlens_core/audit.py")]
+    files=[ROOT/p for p in ("experiments/efficiency.py","adapters/model.py","adapters/travel.py","multiturnlens_core/engine.py",
+                            "multiturnlens_core/fault.py","multiturnlens_core/intent.py","multiturnlens_core/audit.py")]
     protocol={"token_cap":TOKEN_CAP,"qwen_gguf_sha256":fingerprint(model_path),"dataset_sha256":fingerprint(ds),
               "source_sha256":{str(p.relative_to(ROOT)):fingerprint(p) for p in files},
               "queue":[c.id for c in queue],"cycles_limit":12,"fixed_order":GROUPS,"started_utc":started}

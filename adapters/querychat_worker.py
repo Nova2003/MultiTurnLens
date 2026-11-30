@@ -6,7 +6,7 @@ import sys
 from chatlas import ChatOpenAICompletions, Turn
 from querychat import QueryChat
 from querychat.data import tips, titanic
-from agentlens_core.storage import ROOT
+from multiturnlens_core.storage import ROOT
 
 from adapters.model import BudgetStop
 from adapters.querychat import MODEL

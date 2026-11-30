@@ -9,7 +9,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from agentlens_core.audit import (
+from multiturnlens_core.audit import (
     SIMULATOR_CODES, audit_observed_state, audit_simulator, blind_judge_input,
     calibration_metrics, hybrid_judge,
 )
@@ -154,7 +154,7 @@ def execute(outdir=None):
     rows = [*simulator_cases(), *agent_cases(), *judge_cases()]
     raw = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows)
     summary = summarize(rows)
-    sources = [Path(__file__).resolve(), ROOT / "agentlens_core/audit.py"]
+    sources = [Path(__file__).resolve(), ROOT / "multiturnlens_core/audit.py"]
     summary["reproduction"] = {
         "executed_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
         "command": "python -m experiments.meta", "model": None, "sampling_seed": None,
