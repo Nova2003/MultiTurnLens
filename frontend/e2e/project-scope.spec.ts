@@ -12,6 +12,8 @@ test("客户从空项目接入产品、选择会议模板、运行并切换项�
     const pageErrors:string[]=[];
     page.on("pageerror",err=>pageErrors.push(err.message));
     await page.goto("/");
+    await expect(page.getByLabel("当前项目")).toHaveValue("example");
+    await page.getByRole("button",{name:"跳过指引"}).click();
     const nav = (s:string)=>page.getByRole("button",{name:s,exact:true}).click();
     await page.getByRole("button",{name:"创建项目"}).click();
     await page.getByLabel("项目名称").fill("客户甲");
@@ -35,6 +37,14 @@ test("客户从空项目接入产品、选择会议模板、运行并切换项�
     await nav("场景编辑器");
     await expect(page.getByLabel("场景名称")).toHaveCount(0);
     await nav("从模板开始");
+    const firstTemplate = page.locator(".template-list > button").first();
+    await expect(firstTemplate).toBeVisible();
+    const rowHeight = () => firstTemplate.evaluate(el => el.getBoundingClientRect().height);
+    expect(await rowHeight()).toBeGreaterThanOrEqual(60);
+    const firstHeight = await rowHeight();
+    await page.getByLabel("模板话题").selectOption("会议协作");
+    await page.getByLabel("模板话题").selectOption("");
+    expect(await rowHeight()).toBe(firstHeight);
     await page.getByRole("button",{name:/会议通知 · 改时间再改地点/}).click();
     await page.getByLabel("场景名称").fill("客户会议改期");
     await nav("保存版本");
@@ -42,8 +52,7 @@ test("客户从空项目接入产品、选择会议模板、运行并切换项�
     await expect(product.locator("option:checked")).toHaveText("1");
     await expect(page.getByRole("combobox",{name:"测试场景"}).locator("option:checked")).toContainText("客户会议改期");
     const judge = page.getByRole("combobox", {name:"谁来判分"});
-    await expect(judge).toHaveValue("api");
-    await judge.selectOption("rule");
+    await expect(judge).toHaveValue("rule");
     await nav("开始测试");
     await expect(page.getByRole("row").filter({hasText:"已完成"}).first()).toBeVisible();
     await nav("可信度审计");

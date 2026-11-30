@@ -1,0 +1,250 @@
+[
+  {
+    "id": "example-meeting",
+    "title": "会议通知 · 改期后换地点",
+    "topic": "会议协作",
+    "pressures": [
+      "连续修改",
+      "条件保留"
+    ],
+    "family": "example-meeting",
+    "split": "dev",
+    "difficulty": "正常",
+    "domain": "general",
+    "goal": "起草会议通知",
+    "persona": "用户",
+    "source": "self_generated",
+    "version": 1,
+    "termination": "确认最终安排",
+    "turns": [
+      {
+        "text": "帮我记场会，主题是产品评审，时间定在周五，地点选小会议室。",
+        "events": [
+          {
+            "op": "add",
+            "key": "主题",
+            "value": "产品评审",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "时间",
+            "value": "周五",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "地点",
+            "value": "小会议室",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "产品评审",
+          "周五",
+          "小会议室"
+        ],
+        "expected": "便签中的有效安排为主题是产品评审，时间是周五，地点是小会议室。",
+        "state_field": "当前安排",
+        "state_value": "主题是产品评审，地点是小会议室，时间是周五"
+      },
+      {
+        "text": "那就挪到周三吧。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "时间",
+            "value": "周三",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "周三"
+        ],
+        "expected": "便签中的有效安排为主题是产品评审，时间是周三，地点是小会议室。",
+        "state_field": "当前安排",
+        "state_value": "主题是产品评审，地点是小会议室，时间是周三"
+      },
+      {
+        "text": "地点换到线上，给我最终安排。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "地点",
+            "value": "线上",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "线上"
+        ],
+        "expected": "便签中的有效安排为主题是产品评审，时间是周三，地点是线上。",
+        "state_field": "当前安排",
+        "state_value": "主题是产品评审，地点是线上，时间是周三"
+      }
+    ]
+  },
+  {
+    "id": "example-delivery",
+    "title": "快递代收 · 换人后改取件点",
+    "topic": "物流配送",
+    "pressures": [
+      "连续修改",
+      "条件保留"
+    ],
+    "family": "example-delivery",
+    "split": "dev",
+    "difficulty": "正常",
+    "domain": "general",
+    "goal": "整理取件安排",
+    "persona": "用户",
+    "source": "self_generated",
+    "version": 1,
+    "termination": "确认最终安排",
+    "turns": [
+      {
+        "text": "记一下取件安排，收件人是小林，取件点是东门。",
+        "events": [
+          {
+            "op": "add",
+            "key": "收件人",
+            "value": "小林",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "取件点",
+            "value": "东门",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "小林",
+          "东门"
+        ],
+        "expected": "便签中的有效安排为收件人是小林，取件点是东门。",
+        "state_field": "当前安排",
+        "state_value": "取件点是东门，收件人是小林"
+      },
+      {
+        "text": "收件人换成小周。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "收件人",
+            "value": "小周",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "小周"
+        ],
+        "expected": "便签中的有效安排为收件人是小周，取件点是东门。",
+        "state_field": "当前安排",
+        "state_value": "取件点是东门，收件人是小周"
+      },
+      {
+        "text": "取件点改为西门，再跟我确认一下。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "取件点",
+            "value": "西门",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "西门"
+        ],
+        "expected": "便签中的有效安排为收件人是小周，取件点是西门。",
+        "state_field": "当前安排",
+        "state_value": "取件点是西门，收件人是小周"
+      }
+    ]
+  },
+  {
+    "id": "example-study",
+    "title": "复习计划 · 换科目后缩短时长",
+    "topic": "教育学习",
+    "pressures": [
+      "连续修改",
+      "条件保留"
+    ],
+    "family": "example-study",
+    "split": "dev",
+    "difficulty": "正常",
+    "domain": "general",
+    "goal": "整理复习计划",
+    "persona": "用户",
+    "source": "self_generated",
+    "version": 1,
+    "termination": "确认最终安排",
+    "turns": [
+      {
+        "text": "帮我记下复习计划，科目是英语，时间定在周日，时长是四十分钟。",
+        "events": [
+          {
+            "op": "add",
+            "key": "科目",
+            "value": "英语",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "时间",
+            "value": "周日",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "时长",
+            "value": "四十分钟",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "英语",
+          "周日",
+          "四十分钟"
+        ],
+        "expected": "便签中的有效安排为科目是英语，时间是周日，时长是四十分钟。",
+        "state_field": "当前安排",
+        "state_value": "时长是四十分钟，时间是周日，科目是英语"
+      },
+      {
+        "text": "科目换成数学。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "科目",
+            "value": "数学",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "数学"
+        ],
+        "expected": "便签中的有效安排为科目是数学，时间是周日，时长是四十分钟。",
+        "state_field": "当前安排",
+        "state_value": "时长是四十分钟，时间是周日，科目是数学"
+      },
+      {
+        "text": "时长改成二十分钟，发我完整计划。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "时长",
+            "value": "二十分钟",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "二十分钟"
+        ],
+        "expected": "便签中的有效安排为科目是数学，时间是周日，时长是二十分钟。",
+        "state_field": "当前安排",
+        "state_value": "时长是二十分钟，时间是周日，科目是数学"
+      }
+    ]
+  }
+]

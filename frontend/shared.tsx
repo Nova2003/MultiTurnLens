@@ -12,14 +12,14 @@ export async function api(path: string, body?: unknown) {
           body: JSON.stringify(body),
         },
   ).catch((error) => {
-    if (error instanceof TypeError) throw Error("无法连接到 MultiTurnLens 本地服务，请确认服务已启动后重试。");
+    if (error instanceof TypeError) throw Error("无法连接到 MultiTurnLens，请稍后重试。");
     throw error;
   });
   let data;
   try {
     data = await res.json();
   } catch {
-    throw Error("服务未返回 JSON，请检查本地服务。");
+    throw Error("服务未返回有效数据，请刷新重试。");
   }
   if (!res.ok)
     throw Error(
@@ -140,6 +140,7 @@ export function download(name: string, obj: any) {
 export const pct = (n: number, d: number) =>
   d ? Math.round((100 * n) / d) + "%" : "—";
 export const modes: Data = {
+  example: "规则示例",
   mock: "本地 Mock",
   local: "本地真模型",
   api: "远程 API",
@@ -185,6 +186,7 @@ export const scoped = (path: string, project: string) =>
   path + (path.includes("?") ? "&" : "?") + "project=" + encodeURIComponent(project);
 
 export type Ctx = {
+  hosted: boolean;
   products: Data[];
   product: string;
   chooseProduct: (id:string) => void;

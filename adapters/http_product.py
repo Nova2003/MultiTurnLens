@@ -11,9 +11,12 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from adapters.model import BudgetStop, setting
+from adapters.public_http import PublicTransport, check_target
+from multiturnlens_core import workspaces
 from multiturnlens_core.storage import db, dbpath, dump
 
 BUILTINS = [
+    {"id": "general-example", "name": "通用助手（示例）", "domain": "general", "modes": ["example"]},
     {
         "id": "travel",
         "name": "自建旅行助手",
@@ -81,6 +84,8 @@ def check_url(url):
     ):
         raise ValueError("请输入 HTTPS 接口或本机 HTTP 接口。凭据请填到密钥栏。")
     _ = parts.port
+    if workspaces.origin() and (parts.scheme != "https" or local or (addr and not addr.is_global)):
+        raise ValueError("访客版只支持公网 HTTPS 接口。")
     return url
 
 
@@ -165,8 +170,12 @@ def catalog(project="travel"):
         if p["id"] == "querychat"
         else p
         for p in BUILTINS
-        if project == "travel" or modes.intersection(p["modes"])
+        if p["id"] != "general-example" and (project == "travel" or modes.intersection(p["modes"]))
     ]
+    if workspaces.origin():
+        builtins = [{**p, "modes": ["mock"]} for p in builtins if p["id"] == "travel"]
+    if project == "example":
+        builtins = [p for p in BUILTINS if p["id"] == "general-example"]
     return builtins + [
         {
             "id": r["product_id"],
@@ -185,6 +194,10 @@ def secret_dir():
 
 
 def register(form, product_id=None, project="travel"):
+    if workspaces.origin():
+        if form.connector != "http" or form.project_key:
+            raise ValueError("访客版请使用产品的 HTTPS 接口及自己的密钥。")
+        check_target(form.endpoint)
     if form.project_key and form.token:
         raise ValueError("请选择一种密钥来源")
     body = form.model_dump(exclude={"token", "expected_revision", "clear_token"})
@@ -341,6 +354,7 @@ def exchange(conn, token, user, history, key, *, budget=0, run=None):
     headers = {"Authorization": "Bearer " + token} if token else {}
     with httpx.Client(
         headers=headers,
+        transport=PublicTransport(limits=httpx.Limits(max_keepalive_connections=0)) if workspaces.origin() else None,
         follow_redirects=False,
         trust_env=False,
         timeout=httpx.Timeout(120, connect=10),

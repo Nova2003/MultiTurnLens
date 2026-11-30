@@ -4,6 +4,7 @@ import os
 import re
 from contextlib import asynccontextmanager
 from typing import Literal
+from urllib.parse import urlsplit
 
 import httpx
 from dotenv import dotenv_values
@@ -12,10 +13,10 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator, model_validator
 
 from adapters import http_product
-from adapters.model import cap, config, json_object, prices, setting
+from adapters.model import api_key, cap, config, json_object, prices, setting
 from multiturnlens_core.audit import calibration_metrics, grade_dimensions, validate_semantic
 from multiturnlens_core.engine import DEFAULT, aggregate, evaluate_turn, outcome, run_sync
 from multiturnlens_core.fault import controls, failure, materialize, minimize
@@ -23,10 +24,11 @@ from multiturnlens_core.intent import Event, JudgmentDimension, Pressure, Scenar
 from multiturnlens_core.storage import ROOT, db, dump
 from multiturnlens_core.batch import prepare_cases, batch_summary
 from multiturnlens_core.regression import compare, identity
-from backend import jobs
+from backend import jobs, visitor
+from multiturnlens_core import workspaces
 
 # Paid model settings are read on demand, including after the user saves a new key.
-for name, value in dotenv_values(ROOT / ".env").items():
+for name, value in ({} if workspaces.origin() else dotenv_values(ROOT / ".env")).items():
     if (
         value is not None
         and name not in {"MULTITURNLENS_TOTAL_CNY", "AGENTLENS_TOTAL_CNY"}
@@ -37,17 +39,23 @@ for name, value in dotenv_values(ROOT / ".env").items():
 
 @asynccontextmanager
 async def lifespan(app):
+    if workspaces.origin():
+        visitor.validate_config()
     jobs.start()
-    jobs.seed()
+    if not workspaces.origin():
+        jobs.seed()
     yield
     jobs.stop()
 
 
 app = FastAPI(title="MultiTurnLens", lifespan=lifespan)
+app.add_middleware(visitor.PublicBodyLimit)
 
 
 @app.middleware("http")
 async def local_origin(request: Request, call_next):
+    if workspaces.origin():
+        return await visitor.dispatch(request, call_next)
     host = request.url.hostname
     if host not in ("localhost", "127.0.0.1", "::1", "testserver"):
         return JSONResponse({"detail": "仅允许本地工作区"}, 403)
@@ -62,7 +70,7 @@ async def local_origin(request: Request, call_next):
 
 @app.exception_handler(RequestValidationError)
 async def validation_error(request, exc):
-    if request.url.path.startswith("/api/products"):
+    if request.url.path.startswith("/api/products") or request.url.path in ("/api/visitor/model", "/api/evaluation-model"):
         return JSONResponse({"detail":"；".join(".".join(map(str,e["loc"][1:])) + " " + e["msg"] for e in exc.errors())}, 422)
     return await request_validation_exception_handler(request, exc)
 
@@ -74,7 +82,7 @@ async def value_error(request, e):
 
 class Settings(BaseModel):
     agent: Literal["T0", "T1", "T2"] = "T0"
-    mode: Literal["mock", "local", "api", "custom", "querychat", "http"] = "mock"
+    mode: Literal["mock", "local", "api", "custom", "querychat", "http", "example"] = "mock"
     product_id: str = Field(default="", max_length=60)
     product_model: str | None = Field(default=None, min_length=1, max_length=160)
     querychat_model: Literal[
@@ -484,8 +492,20 @@ def estimate(job: Job):
 
 def estimate_job(job: Job, connection=None):
     conf = job.settings.model_dump()
+    if workspaces.origin() and (
+        conf["mode"] not in ("mock", "http", "example")
+        or (conf["judge"] != "rule" and conf["judge_mode"] != "api")
+        or (conf["sim"] != "S0" and conf["sim_mode"] != "api")
+    ):
+        raise ValueError("访客版支持规则演示、公网产品接口，以及自己的远程评委和模拟用户。")
     cases = get_cases(job.scenarios,job.project)
     turns = sum(min(len(s["turns"]), conf["max_turns"]) for s in cases)
+    if conf["mode"] == "example":
+        if (job.project != "example" or conf["product_id"] != "general-example"
+                or conf["sim"] != "S0" or conf["judge"] != "rule"
+                or any(case.get("domain") != "general" for case in cases)):
+            raise ValueError("通用示例使用本项目的业务场景、固定提问和规则判分。")
+        return {"turns": turns, "calls": 0, "estimated_cny": 0, "cap": None, "paid": False}
     if conf["mode"] == "http":
         product = connection if connection is not None else http_product.load(conf["product_id"], project=job.project)[0]
         product = http_product.select_model(product, conf["product_model"])
@@ -500,13 +520,13 @@ def estimate_job(job: Job, connection=None):
         judge = estimate_roles([("judge", conf["judge_mode"])] if conf["judge"] == "llm" else [], conf, turns)
         if product.project_key:
             prices(product.model, "api")
-        paid = product.project_key or sim["paid"] or judge["paid"]
+        paid_roles = (["agent"] if product.project_key else []) + (["simulator"] if sim["paid"] else []) + (["judge"] if judge["paid"] else [])
+        paid = bool(paid_roles)
         return {
             "turns": turns, "calls": sim["calls"] + judge["calls"] + (turns if product.project_key else 0),
             "estimated_cny": None, "simulator_estimated_cny": sim["estimated_cny"],
             "judge_estimated_cny": judge["estimated_cny"],
-            "cap": cap() if paid else None, "paid": paid, "external_billing": not product.project_key,
-            "key_configured": bool(setting("DEEPSEEK_API_KEY")) if paid else False,
+            **billing_status(paid_roles), "paid": paid, "external_billing": not product.project_key,
         }
     if conf["product_id"]:
         product = next((p for p in http_product.BUILTINS if p["id"] == conf["product_id"]), None)
@@ -553,12 +573,17 @@ def estimate_job(job: Job, connection=None):
     return estimate_roles(roles, conf, turns)
 
 
+def billing_status(roles):
+    ceilings = [limit for role in roles if (limit := cap(role)) is not None]
+    return {"cap": min(ceilings, default=None), "key_configured": bool(roles) and all(api_key(role) for role in roles)}
+
+
 def estimate_roles(roles, conf, turns):
     fees = 0.0
     for role, m in roles:
         if m == "api":
             _, name = config(role, m)
-            inp, _, out = prices(conf["models"].get(role, name), m)
+            inp, _, out = prices(conf["models"].get(role, name), m, role)
             fees += (
                 (2500 * inp + conf["max_output"] * out)
                 * turns
@@ -571,14 +596,14 @@ def estimate_roles(roles, conf, turns):
         * turns
         * (1 + conf["retries"]),
         "estimated_cny": fees,
-        "cap": cap(),
+        **billing_status([role for role, mode in roles if mode == "api"]),
         "paid": any(m == "api" for _, m in roles),
     }
 
 
-def require_budget(paid, ceiling, budget):
+def require_budget(paid, ceiling, budget, configured):
     if paid and (
-        not setting("DEEPSEEK_API_KEY")
+        not configured
         or (ceiling is not None and (ceiling <= 0 or budget <= 0))
     ):
         raise HTTPException(403, "付费模式需要本项目的密钥、服务端总授权和本次额度")
@@ -589,7 +614,7 @@ def new_run(job: Job):
     check_project(job.project)
     connection = http_product.load(job.settings.product_id, project=job.project) if job.settings.mode == "http" else None
     est = estimate_job(job, connection[0] if connection else None)
-    require_budget(est["paid"], est["cap"], job.settings.budget)
+    require_budget(est["paid"], est["cap"], job.settings.budget, est.get("key_configured", False))
     if job.settings.mode == "custom":
         from adapters.custom import configured
 
@@ -624,6 +649,11 @@ def new_run(job: Job):
             settings["models"]["agent"] = chosen.model
     elif settings["product_id"]:
         settings["product_name"] = next(p["name"] for p in http_product.BUILTINS if p["id"] == settings["product_id"])
+        if settings["mode"] == "example":
+            settings["models"] = {}
+    if ((settings["sim"] != "S0" and settings["sim_mode"] == "api")
+            or (settings["judge"] != "rule" and settings["judge_mode"] == "api")):
+        settings["evaluation_base"] = config("judge", "api")[0]
     cases = get_cases(job.scenarios, job.project)
     if settings["mode"] == "http" and settings["judge"] == "llm":
         cases = prepare_cases(cases)
@@ -699,7 +729,8 @@ def control(run: str, action: Literal["pause", "resume", "cancel"]):
                 run,
             ),
         )
-    jobs.event.set()
+    if action == "resume":
+        jobs.wake()
     return {"ok": True}
 
 
@@ -743,8 +774,10 @@ def import_trace(body: Import):
 @app.post("/api/import-batch")
 def import_batch(body: TranscriptBatch):
     check_project(body.project)
+    if workspaces.origin() and body.judge_mode == "local":
+        raise ValueError("在线工作区请选择人工复核或远程评委。")
     paid = body.judge_mode == "api"
-    require_budget(paid, cap() if paid else None, body.budget)
+    require_budget(paid, cap("judge") if paid else None, body.budget, bool(api_key("judge")) if paid else False)
     cases = []
     transcripts = []
     for item in body.conversations:
@@ -761,6 +794,8 @@ def import_batch(body: TranscriptBatch):
     if body.judge_mode != "review":
         settings.update(judge="llm", judge_mode=body.judge_mode, max_output=1200,
                         models={"judge": config("judge", body.judge_mode)[1]})
+        if paid:
+            settings["evaluation_base"] = config("judge", "api")[0]
         cases = prepare_cases(cases)
     from multiturnlens_core.provenance import engine_digest
     settings["engine_sha256"] = engine_digest()
@@ -990,7 +1025,7 @@ def review(run: str, idx: int, turn: int, label: Label):
 
 @app.get("/api/studies")
 def studies(project: str = "travel"):
-    if project != "travel":
+    if workspaces.origin() or project != "travel":
         return {}
     files = {
         "meta": "meta_summary.json",
@@ -1007,15 +1042,54 @@ def studies(project: str = "travel"):
     }
 
 
+class EvaluationModelAccess(BaseModel):
+    key: SecretStr = Field(max_length=5000)
+    limit: float = Field(ge=0, le=10000, allow_inf_nan=False)
+    base: str = Field(default="https://api.deepseek.com", max_length=512)
+    model: str = Field(default="deepseek-flash", pattern=r"^[A-Za-z0-9._:/-]{1,120}$")
+    input_rate: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    output_rate: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+
+
+@app.post("/api/visitor/model", include_in_schema=False)
+@app.post("/api/evaluation-model")
+def save_evaluation_model(body: EvaluationModelAccess):
+    key = body.key.get_secret_value().strip()
+    if not key:
+        workspaces.save_model_access(None)
+        return {"configured": False}
+    if body.limit <= 0:
+        raise ValueError("请填写工作区累计额度。")
+    base = body.base.strip().rstrip("/").removesuffix("/chat/completions").rstrip("/")
+    url = urlsplit(base)
+    if (url.scheme != "https" or not url.hostname or url.username is not None or url.password is not None
+            or url.query or url.fragment or any(ch.isspace() for ch in base) or chr(92) in base
+            or (workspaces.origin() and url.port not in (None, 443))):
+        raise ValueError("请输入服务商提供的 HTTPS Chat Completions 接口地址。")
+    if url.path.endswith(("/responses", "/messages")):
+        raise ValueError("此处需要服务商的 Chat Completions 接口地址。")
+    builtin_rates = base == "https://api.deepseek.com" and body.model in ("deepseek-flash", "deepseek-v4-pro")
+    profile = {"key": key, "base": base, "model": body.model, "limit": body.limit}
+    if body.input_rate is not None and body.output_rate is not None:
+        profile["rates"] = [body.input_rate, body.input_rate, body.output_rate]
+    elif not builtin_rates or body.input_rate is not None or body.output_rate is not None:
+        raise ValueError("请填写该模型每百万输入和输出 token 的人民币单价。")
+    workspaces.save_model_access(profile)
+    return {"configured": True}
+
+
 @app.get("/api/config")
 def configs():
+    profile = workspaces.model_access()
     return {
+        "evaluation_model": {k: profile[k] for k in ("base", "model", "limit", "rates") if k in profile},
+        "hosted": bool(workspaces.origin()),
         "profiles": {
             m: {r: config(r, m)[1] for r in ("agent", "judge", "simulator")}
             for m in ("local", "api")
         },
-        "total_cap": cap(),
-        "key_configured": bool(setting("DEEPSEEK_API_KEY")),
+        "total_cap": cap("judge"),
+        "key_configured": bool(api_key("judge")),
     }
 
 
@@ -1025,6 +1099,8 @@ def probe(
     case: Literal["withdrawn", "confirmed"] = "withdrawn",
     policy: Literal["respect_latest", "stale"] = "respect_latest",
 ):
+    if workspaces.origin() and kind != "mock":
+        raise ValueError("本机服务探测仅在本地工作台可用。")
     if kind == "tau":
         from adapters.tau_airline import run_airline
 
@@ -1092,6 +1168,8 @@ def add_note(run: str, idx: int, n: Note):
 
 
 def study_rows(filename):
+    if workspaces.origin():
+        return []
     path = ROOT / "reports" / filename
     if not path.is_file():
         return []

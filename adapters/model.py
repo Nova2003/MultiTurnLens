@@ -1,5 +1,7 @@
 """A single, budgeted transport for all model roles. No scenario-controlled URLs."""
 
+from contextvars import ContextVar
+
 import json
 import math
 import time
@@ -9,6 +11,7 @@ from urllib.parse import urlparse
 import httpx
 from dotenv import dotenv_values
 
+from multiturnlens_core import workspaces
 from multiturnlens_core.storage import ROOT, db, dump, workspace_env
 
 
@@ -22,12 +25,31 @@ class BudgetStop(ModelError):
 
 # Explicit process settings win. Local file edits take effect on the next paid request.
 def setting(name, default=None):
+    if workspaces.origin():
+        if name == "MULTITURNLENS_TOTAL_CNY":
+            return "0"
+        return default
     value = workspace_env(name)
     if value is not None:
         return value
     values = dotenv_values(ROOT / ".env", interpolate=False)
     legacy = name.replace("MULTITURNLENS_", "AGENTLENS_", 1)
     return values.get(name, values.get(legacy, default))
+
+
+# Resolve endpoint, key and prices from one immutable read for each paid call.
+_call_profile = ContextVar("evaluation_model_profile", default=None)
+
+
+def evaluation_profile(role):
+    if role not in ("simulator", "judge"):
+        return {}
+    profile = _call_profile.get()
+    return workspaces.model_access() if profile is None else profile
+
+
+def api_key(role):
+    return evaluation_profile(role).get("key") or setting("DEEPSEEK_API_KEY", "")
 
 
 def charge_for(usage, rates):
@@ -46,6 +68,9 @@ def charge_for(usage, rates):
 
 def config(role, mode):
     local = mode == "local"
+    profile = {} if local else evaluation_profile(role)
+    if profile:
+        return profile["base"], profile["model"]
     prefix = "LOCAL_" if local else "DEEPSEEK_"
     base = setting(
         prefix + "BASE_URL",
@@ -74,11 +99,16 @@ def config(role, mode):
     return base, model
 
 
-def prices(model, mode):
+def prices(model, mode, role="agent"):
     if mode == "local":
         return (0.0, 0.0, 0.0)
     rates = {"deepseek-flash": (2, 0.04, 8), "deepseek-v4-pro": (9, 0.30, 27)}
-    if model in rates and config("agent", mode)[0] == "https://api.deepseek.com":
+    profile = evaluation_profile(role)
+    if profile and model != profile["model"]:
+        raise ModelError("所选模型与评测配置不一致，请在产品接入中设置模型和单价。")
+    if profile and profile.get("rates"):
+        return tuple(profile["rates"])
+    if model in rates and config(role, mode)[0] == "https://api.deepseek.com":
         return rates[model]
     try:
         vals = [
@@ -96,7 +126,10 @@ def prices(model, mode):
     return tuple(vals)
 
 
-def cap():
+def cap(role="agent"):
+    profile = evaluation_profile(role)
+    if profile:
+        return profile["limit"]
     raw = setting("MULTITURNLENS_TOTAL_CNY", "0").strip()
     if raw.lower() == "unlimited":
         if config("agent", "api")[0] != "https://api.deepseek.com":
@@ -111,7 +144,7 @@ def cap():
 def reserve(run, role, model, limit, amount, request, local):
     with db() as c:
         c.execute("BEGIN IMMEDIATE")
-        ceiling = None if local else cap()
+        ceiling = None if local else cap(role)
         if not local and (ceiling is not None or (limit is not None and limit > 0)):
             total, one = c.execute(
                 "SELECT coalesce(sum(coalesce(cost,reservation)),0),coalesce(sum(CASE WHEN run=? THEN coalesce(cost,reservation) ELSE 0 END),0) FROM ledger",
@@ -137,20 +170,26 @@ def call(role, messages, settings, run, mode):
 
 def call_with_receipt(role, messages, settings, run, mode):
     with _slot:
-        return _dispatch(role, messages, settings, run, mode)
+        token = _call_profile.set(evaluation_profile(role) if mode == "api" else {})
+        try:
+            return _dispatch(role, messages, settings, run, mode)
+        finally:
+            _call_profile.reset(token)
 
 
 def _dispatch(role, messages, settings, run, mode):
     base, model = config(role, mode)
+    if role in ("judge", "simulator") and mode == "api" and settings.get("evaluation_base", base) != base:
+        raise ModelError("评测服务在本次测试开始后已更改，请用新配置重新运行。")
     model = settings.get("models", {}).get(role, model)
     local = mode == "local"
-    ceiling = None if local else cap()
+    ceiling = None if local else cap(role)
     if not local and ceiling is not None and (ceiling <= 0 or settings["budget"] <= 0):
         raise BudgetStop("付费额度为零")
-    key = "" if local else setting("DEEPSEEK_API_KEY", "")
+    key = "" if local else api_key(role)
     if not local and not key:
         raise ModelError("尚未配置当前项目的 API 密钥")
-    inp, hit, out = prices(model, mode)
+    inp, hit, out = prices(model, mode, role)
     n = settings["max_output"]
     # UTF-8 bytes plus generous chat-template overhead; bound both context and generation.
     bound = (
@@ -173,9 +212,11 @@ def _dispatch(role, messages, settings, run, mode):
     for attempt in range(settings.get("retries", 0) + 1):
         entry = reserve(run, role, model, settings["budget"], amount, payload, local)
         try:
-            with httpx.Client(
-                timeout=90, trust_env=False, follow_redirects=False
-            ) as client:
+            transport_options = {}
+            if workspaces.origin():
+                from adapters.public_http import PublicTransport
+                transport_options["transport"] = PublicTransport(limits=httpx.Limits(max_keepalive_connections=0))
+            with httpx.Client(timeout=90, trust_env=False, follow_redirects=False, **transport_options) as client:
                 resp = client.post(
                     base + "/chat/completions",
                     json=payload,

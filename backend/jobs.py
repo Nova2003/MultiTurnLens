@@ -1,4 +1,5 @@
 import json
+import queue
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -9,7 +10,9 @@ from multiturnlens_core.engine import evaluate_turn, outcome
 from multiturnlens_core.intent import Scenario
 from multiturnlens_core.storage import ROOT, db, dump, init
 
-event = threading.Event()
+from multiturnlens_core import workspaces
+
+pending = queue.Queue()
 shutdown = threading.Event()
 worker = None
 
@@ -24,19 +27,31 @@ def uid():
 
 def start():
     global worker
-    init()
-    with db() as c:
-        c.execute(
-            "UPDATE runs SET status='paused',error='服务重启，已保存完整轮次。请手动继续。' WHERE status IN ('running','queued')"
-        )
+    if workspaces.origin():
+        for path in workspaces.root().glob("*/ready"):
+            token = workspaces.current.set(path.parent)
+            try:
+                pause_interrupted()
+            finally:
+                workspaces.current.reset(token)
+    else:
+        init()
+        pause_interrupted()
     shutdown.clear()
     worker = threading.Thread(target=loop, daemon=True)
     worker.start()
 
 
+def pause_interrupted():
+    with db() as c:
+        c.execute(
+            "UPDATE runs SET status='paused',error='服务重启，已保存完整轮次。请手动继续。' WHERE status IN ('running','queued')"
+        )
+
+
 def stop():
     shutdown.set()
-    event.set()
+    pending.put(None)
     if worker:
         worker.join(timeout=2)
 
@@ -44,47 +59,67 @@ def stop():
 def enqueue(project, settings, cases, *, transcripts=None):
     run = uid()
     with db() as c:
+        if workspaces.origin():
+            c.execute("BEGIN IMMEDIATE")
+            active = c.execute("SELECT count(*) FROM runs WHERE status IN ('running','queued')").fetchone()[0]
+            if active >= 3:
+                raise ValueError("当前工作区有三批测试正在进行，请等一批结束后再开始。")
         c.execute(
             "INSERT INTO runs(id,project,config,cases,status,created) VALUES (?,?,?,?,?,?)",
             (run, project, dump(settings), dump(cases), "queued", now()),
         )
         if transcripts is not None:
             c.execute("INSERT INTO annotations VALUES (?,?)", ("transcripts:" + run, dump(transcripts)))
-    event.set()
+    wake()
     return run
+
+
+def wake():
+    pending.put(workspaces.current.get())
 
 
 def loop():
     while not shutdown.is_set():
-        with db() as c:
-            row = c.execute(
-                "SELECT id FROM runs WHERE status='queued' ORDER BY created LIMIT 1"
-            ).fetchone()
-            if row:
-                c.execute(
-                    "UPDATE runs SET status='running' WHERE id=? AND status='queued'",
-                    (row[0],),
-                )
+        folder = pending.get()
+        if shutdown.is_set():
+            return
+        if workspaces.origin() and folder is None:
+            continue
+        token = workspaces.current.set(folder)
+        try:
+            run_next()
+        finally:
+            workspaces.current.reset(token)
+
+
+def run_next():
+    with db() as c:
+        row = c.execute(
+            "SELECT id FROM runs WHERE status='queued' ORDER BY created LIMIT 1"
+        ).fetchone()
         if row:
-            run = row[0]
-            try:
-                execute(run)
-            except Exception as e:
-                message = (
-                    str(e)[:400] if isinstance(e, ValueError) else type(e).__name__
+            c.execute(
+                "UPDATE runs SET status='running' WHERE id=? AND status='queued'",
+                (row[0],),
+            )
+    if row:
+        run = row[0]
+        try:
+            execute(run)
+        except Exception as e:
+            message = (
+                str(e)[:400] if isinstance(e, ValueError) else type(e).__name__
+            )
+            with db() as c:
+                c.execute(
+                    "UPDATE runs SET status=?,error=? WHERE id=? AND status='running'",
+                    (
+                        "budget_stop" if isinstance(e, BudgetStop) else "error",
+                        message,
+                        run,
+                    ),
                 )
-                with db() as c:
-                    c.execute(
-                        "UPDATE runs SET status=?,error=? WHERE id=? AND status='running'",
-                        (
-                            "budget_stop" if isinstance(e, BudgetStop) else "error",
-                            message,
-                            run,
-                        ),
-                    )
-        else:
-            event.wait(0.4)
-            event.clear()
+
 
 
 def execute(run):

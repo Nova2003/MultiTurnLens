@@ -4,6 +4,8 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
+from multiturnlens_core import workspaces
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -13,6 +15,11 @@ def workspace_env(name, default=None):
 
 
 def dbpath():
+    if workspaces.origin():
+        folder = workspaces.current.get()
+        if folder is None:
+            raise RuntimeError("缺少访客工作区")
+        return folder / "workspace.sqlite"
     configured = workspace_env("MULTITURNLENS_DB")
     if configured:
         return Path(configured)
@@ -58,6 +65,10 @@ def init():
           UNION ALL SELECT project,id,body FROM project_scenarios;
         """)
         c.execute("BEGIN IMMEDIATE")
+        c.execute("INSERT OR IGNORE INTO projects VALUES ('example','通用助手示例')")
+        for case in json.loads((ROOT / "datasets/getting-started.json").read_text()):
+            c.execute("INSERT OR IGNORE INTO project_scenarios VALUES ('example',?,?)",
+                      (case["id"], dump(case)))
         if not c.execute(
             "SELECT 1 FROM annotations WHERE id='project-scope-v1'"
         ).fetchone():

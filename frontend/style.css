@@ -18,6 +18,30 @@
   background: var(--paper);
   caret-color: var(--accent);
 }
+.top .guide-launch {
+  margin-left: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: .3rem .55rem;
+  color: var(--accent);
+}
+.top .guide-launch + .topright { margin-left: .3rem; }
+.guide-card {
+  margin: 0 0 1.25rem;
+  padding: 1.15rem clamp(1rem, 2.5vw, 2rem) 1.4rem;
+  border: 1px solid #bcc8e0;
+  border-left: 4px solid var(--accent);
+  background: #f1f4f9;
+}
+.guide-count { display: flex; justify-content: space-between; align-items: center; color: var(--accent); font-size: .88rem; font-weight: 650; }
+.guide-card h2 { margin: .35rem 0; font-size: 1.35rem; }
+.guide-card p { max-width: 54ch; margin: .4rem 0 1rem; line-height: 1.65; }
+.shell[data-guide="overview"] [aria-label="创建项目"],
+.shell[data-guide] .nav[aria-current="page"] { outline: 2px solid #899ecb; outline-offset: 2px; }
+@media (max-width: 550px) {
+  .top .guide-launch + .topright { display: none; }
+  .guide-card .actions { flex-wrap: wrap; }
+}
 ::selection {
   background: #dce4fa;
   color: #192c60;

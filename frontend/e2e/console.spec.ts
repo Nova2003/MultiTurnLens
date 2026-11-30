@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 test("完整测试、诊断、对照和导出", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/#overview?project=travel");
   await expect(page.getByText(/^\d+ 条已记录轨迹$/)).toBeVisible();
   await page.getByRole("button", { name: "新建测试", exact: true }).click();
   await expect(page.getByLabel("测试场景")).toHaveValue("revision-01");
@@ -46,7 +46,7 @@ test("完整测试、诊断、对照和导出", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 test("场景版本、连接、逐轮复核与移动视图", async ({ page, request }) => {
-  await page.goto("/#scenarios");
+  await page.goto("/#scenarios?project=travel");
   await page.getByRole("button", { name: "新建场景", exact: true }).click();
   await page.getByLabel("场景名称").fill("QA 行程");
   await page.getByRole("button", { name: "预览状态" }).click();
@@ -84,7 +84,7 @@ test("场景版本、连接、逐轮复核与移动视图", async ({ page, reque
 });
 
 test("适用范围显示中文，并保留原始和自定义取值", async ({ page }) => {
-  await page.goto("/#scenarios");
+  await page.goto("/#scenarios?project=travel");
   const scope = page
     .getByRole("combobox", { name: "适用范围", exact: true })
     .first();

@@ -78,7 +78,7 @@ test("粘贴样例接入客服，连续两轮使用接口新返回的编号", as
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   try {
-    await page.goto("/#agents");
+    await page.goto("/#agents?project=travel");
     await page.getByRole("button", { name: "新增产品" }).click();
     await page.getByLabel("产品名称", { exact: true }).fill("样例识别客服");
     const paste = page.getByLabel("调用样例", { exact: true });

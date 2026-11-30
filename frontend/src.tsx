@@ -15,6 +15,7 @@ import {
   Menu,
   Layers3,
   ExternalLink,
+  CircleHelp,
 } from "lucide-react";
 import {
   api,
@@ -50,6 +51,15 @@ const nav = [
   ["audit", "可信度审计", ShieldCheck],
   ["fault", "版本回归", GitCompareArrows],
 ] as const;
+const guideCopy = {
+  overview: ["创建你的第一个项目", "给项目起个名字。接下来，你接入的产品、选的题和跑出的报告都会放在里面。"],
+  agents: ["接上你想测试的产品", "填写产品接收消息的接口，然后点「连接测试」。如果手边还没有接口，可以先继续参观。"],
+  scenarios: ["选一段符合业务的对话", "点「从模板开始」，按话题挑一道题。每一轮都能查看用户怎么问、希望产品记住什么。"],
+  workbench: ["安排并运行测试", "选产品和场景，再点「开始测试」。想一次测多道题，可以在「场景范围」选择「批量选择对话」。"],
+  diagnosis: ["找到出问题的那一轮", "测试完成后，在这里点某一轮，对照用户原话、产品回答和判定依据。"],
+  audit: ["复核有疑问的判断", "按题目或判分结果筛选，读完原话后记下你自己的判断。"],
+  fault: ["对比两次测试", "同一道题跑过两次后，在这里选择两份记录，查看哪些问题改善了，哪些仍然存在。"],
+} as const;
 const subtitles: Data = {
   overview: "查看这一批测试跑了多少、通过多少，以及助手在哪些地方出错。",
   agents: "配置模型角色、验证本地业务环境，或导入脱敏对话。",
@@ -82,7 +92,10 @@ function savedSelection(key: string) {
 function Main() {
   const [entry] = useState(readLocation);
   const [page, setPage] = useState<string>(entry.page),
-    [requestedProject, setProject] = useState(entry.project || savedSelection("project") || "travel"),
+    [requestedProject, setProject] = useState(() => {
+      const saved = savedSelection("project");
+      return entry.project || (saved === "travel" && !localStorage.getItem("multiturnlens.project-choice-v2") ? "" : saved) || "";
+    }),
     [rev, bump] = useState(0),
     [tick, T] = useState(0),
     [selected, S] = useState(entry.run),
@@ -95,10 +108,20 @@ function Main() {
     [catalogVersion, updateCatalog] = useState(0),
     [name, N] = useState(""),
     [pick, setPick] = useState<string[]>([]);
+  const [guide, setGuide] = useState(() => {
+    const saved = localStorage.getItem("multiturnlens.guide");
+    return saved === "active" || (!saved && entry.page === "overview" && (!entry.project || entry.project === "example"));
+  });
+  function showGuide(open: boolean) {
+    setGuide(open);
+    localStorage.setItem("multiturnlens.guide", open ? "active" : "closed");
+  }
+  const deployment = useData<Data>("config", rev);
+  const hosted = Boolean(deployment.data?.hosted);
   const pq = useData<Data[]>("projects?include_deleted=true&v=" + catalogVersion);
   const activeProjects = (pq.data || []).filter(p => !p.deleted);
   const deletedProjects = (pq.data || []).filter(p => p.deleted);
-  const currentProject = activeProjects.find(p => p.id === requestedProject) || activeProjects[0];
+  const currentProject = activeProjects.find(p => p.id === requestedProject) || activeProjects.find(p => p.id === "example") || activeProjects[0];
   const project = currentProject?.id || "";
   const demo = project === "travel";
   const [productSelection, setProductSelection] = useState<Record<string,string>>({});
@@ -106,14 +129,18 @@ function Main() {
     setProductSelection(prev => ({...prev,[project]:id}));
     localStorage.setItem("multiturnlens.product."+project,id);
   }
-  useEffect(() => {if (project) localStorage.setItem("multiturnlens.project",project); setPick([]);},[project]);
-  function openProject(id: string) {
-    setProject(id); setPage("overview"); U(false); I(0); setRound(0); S("");
-    history.replaceState(null, "", id ? "#overview?project=" + encodeURIComponent(id) : "#overview");
-  }
   useEffect(() => {
-    if (pq.data && requestedProject !== project) openProject(project);
-  }, [pq.data, requestedProject, project]);
+    if (project) {
+      localStorage.setItem("multiturnlens.project",project);
+      localStorage.setItem("multiturnlens.project-choice-v2","1");
+    }
+    setPick([]);
+  },[project]);
+  function openProject(id: string, target = "overview") {
+    setProject(id); setPage(target); U(false); I(0); setRound(0); S("");
+    history.replaceState(null, "", "#" + target + (id ? "?project=" + encodeURIComponent(id) : ""));
+    window.scrollTo(0, 0);
+  }
   const projectDialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -194,7 +221,10 @@ function Main() {
     }
   };
   const active = nav.find((x) => x[0] === page) || nav[0];
+  const stepIndex = nav.indexOf(active);
+  const touring = guide && !!project;
   const c: Ctx = {
+    hosted,
     project,
     products: products.data || [],
     product: productSelection[project] || savedSelection("product."+project) || "",
@@ -222,7 +252,7 @@ function Main() {
   }, [pending]);
   const query = [pq, sq, rq, eq, products].find((q) => !q.data);
   return (
-    <div className="shell">
+    <div className="shell" data-guide={touring ? active[0] : undefined}>
       <aside
         id="workspace-navigation"
         aria-label="工作空间导航"
@@ -285,7 +315,7 @@ function Main() {
         ))}
         <div className="sidefoot">
           <span className="live" />
-          本地工作空间<span className="mono">v0.1</span>
+          {hosted ? "此浏览器的工作区" : "本地工作空间"}<span className="mono">v0.2</span>
         </div>
       </aside>
       {menu && (
@@ -312,9 +342,12 @@ function Main() {
           </span>
           <ChevronRight size={14} />
           <strong>{active[1]}</strong>
+          <button className="guide-launch" onClick={() => {showGuide(true);go("overview");}}>
+            <CircleHelp size={16} aria-hidden="true"/>新手指引
+          </button>
           <span className="topright">
             <span className="live" />
-            本地环境
+            {hosted ? "访客工作区" : "本地环境"}
           </span>
         </div>
         <div className="content" key={project}>
@@ -330,12 +363,26 @@ function Main() {
               </button>
             )}
           </div>
+          {touring && <section className="guide-card" aria-label="新手指引">
+            <div className="guide-count">新手指引 · {stepIndex + 1} / {nav.length}
+              <button className="link" onClick={() => showGuide(false)}>跳过指引</button>
+            </div>
+            <h2>{guideCopy[active[0]][0]}</h2>
+            <p>{stepIndex === 0 && project === "example" && "你现在看到的是免费的通用助手示例。"}{guideCopy[active[0]][1]}</p>
+            <div className="actions">
+              {stepIndex === 0 && <button className="primary" onClick={() => {showGuide(true);P("create");}}>创建我的项目</button>}
+              {stepIndex > 0 && <button onClick={() => go(nav[stepIndex-1][0])}>上一步</button>}
+              {stepIndex < nav.length - 1
+                ? <button onClick={() => {showGuide(true);go(nav[stepIndex+1][0]);}}>下一步 · {nav[stepIndex+1][1]} <ChevronRight size={16}/></button>
+                : <button className="primary" onClick={() => {showGuide(false);go("overview");}}>完成指引</button>}
+            </div>
+          </section>}
           {pq.data && !project ? (
             <Box title="当前没有项目"><button onClick={() => P("create")}>创建或恢复项目</button></Box>
           ) : query ? (
             <Wait q={query} />
           ) : page === "overview" ? (
-            demo ? <Overview c={c} /> : <CustomerOverview c={c} />
+            demo ? <Overview c={c} /> : project === "example" ? <ExampleOverview c={c} create={() => P("create")} touring={touring}/> : <CustomerOverview c={c} />
           ) : page === "agents" ? (
             <Connections c={c} />
           ) : page === "scenarios" ? (
@@ -381,7 +428,7 @@ function Main() {
               e.preventDefault();
               run(async () => {
                 const r = await api("projects", { name });
-                openProject(r.id);
+                openProject(r.id, guide ? "agents" : "overview");
                 updateCatalog(v => v + 1); P("");
                 N("");
                 refresh();
@@ -423,6 +470,22 @@ const customerSubtitles: Record<string,string> = {
   audit:"查找一道题，选择要复核的测试记录和轮次。",
   fault:"选两次测试，看同一道题在哪一轮变好或变差。",
 };
+function ExampleOverview({c,create,touring}:{c:Ctx;create:()=>void;touring:boolean}) {
+  const workbench = "#workbench?project=example&product=general-example";
+  return <>
+    <Box title="通用助手（示例）">
+      <p>用会议、快递或学习计划试一次。这个助手按固定规则记便签，你可以看它在用户改口后还记得哪些条件。体验示例免费，无需密钥。</p>
+      <div className="actions">
+        <a className="button primary" href={workbench}>试跑示例</a>
+        <a className="button" href={workbench+"&scope=batch&library=open"}>浏览公共题库</a>
+        {!touring && <button onClick={create}>创建我的项目</button>}
+      </div>
+    </Box>
+    {!!c.runs.length && <Box title="最近的示例测试">{c.runs.slice(0,5).map(r =>
+      <p key={r.id}><button className="link" onClick={()=>{c.select(r.id);c.go("diagnosis");}}>查看逐轮记录 · {r.id}</button>　{statuses[r.status]}</p>
+    )}</Box>}
+  </>;
+}
 function CustomerOverview({c}:{c:Ctx}) {
   const completed = c.runs.reduce((n,r)=>n+r.stats.valid,0);
   const passed = c.runs.reduce((n,r)=>n+r.stats.pass,0);

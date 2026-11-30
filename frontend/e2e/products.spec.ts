@@ -17,7 +17,7 @@ test("新接入的产品共用工作台，缺少订单证据时进入复核", as
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   try {
-    await page.goto("/#agents");
+    await page.goto("/#agents?project=travel");
     await page.getByRole("button", { name: "新增产品" }).click();
     const kind = page.getByRole("combobox", {name:"接入方式"});
     await kind.selectOption("aichat");

@@ -184,7 +184,7 @@ export function ProductConnections({ c }: { c: Ctx }) {
               }}
             >
               <div className="formgrid">
-                {(demo || form.connector === "aichat") && <Field label="接入方式">
+                {!c.hosted && (demo || form.connector === "aichat") && <Field label="接入方式">
                   <select value={form.connector} onChange={e=>{
                     const connector=e.target.value;
                     setForm({...defaults, name:form.name, connector});
@@ -259,6 +259,7 @@ export function ProductConnections({ c }: { c: Ctx }) {
                   edit ? "地址相同时留空沿用原密钥" : "",
                   "password",
                 )}
+                {c.hosted && <small>产品密钥与测试对话会保存在站主电脑上，请使用专用测试密钥和脱敏数据。</small>}
                 <Field label="回答方式"><select value={sendModel ? "specify" : "inherit"} onChange={e=>{
                   setSendModel(e.target.value==="specify");setForm({...form, model:""});
                 }}>

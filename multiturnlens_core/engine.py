@@ -265,6 +265,10 @@ def evaluate_turn(
         from adapters.http_product import deliver
 
         output = deliver(user, history, config, run, case.id, i+1)
+    elif config["mode"] == "example":
+        from adapters.example import reply
+
+        output = reply(user, history)
     elif config["mode"] == "custom":
         from adapters.custom import reply
 

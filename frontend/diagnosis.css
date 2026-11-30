@@ -395,7 +395,24 @@
 .dialogue-case input { margin-top:.15rem; }
 .dialogue-case small { display:block; font-weight:400; }
 .dialogue-case span { min-width:0; overflow-wrap:anywhere; }
-.template-list { display:grid; max-height:28rem; overflow:auto; }
+.template-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 28rem;
+  overflow-y: auto;
+  gap: 4px;
+  margin-top: 8px;
+}
+.template-list > button {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 60px;
+  align-items: center;
+  padding: 10px 12px;
+  white-space: normal;
+}
+.template-list > button span { display: grid; gap: 3px; min-width: 0; }
+.template-list > button b, .template-list > button small { line-height: 1.45; }
 .library-import { margin:.5rem 0; min-width:0; }
 .library-import > button:first-child { scroll-margin-top:5rem; }
 .library-import > .primary { margin-top:.65rem; }
