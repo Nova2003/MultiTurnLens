@@ -859,10 +859,12 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
   const [overrideModel, setOverrideModel] = useState(false);
   const [requestedModel, setRequestedModel] = useState("");
   const product = products.find(p=>p.id===productId) || initial;
+  const [querychatModel, setQuerychatModel] = useState<string>(
+    products.find(p => p.id === "querychat")?.configured_model || "",
+  );
   const [cfg, C] = useState<Data>({
       agent: "T0",
       mode: initial.modes.includes(old?.mode) ? old.mode : initial.modes[0],
-      querychat_model: products.find(p => p.id === "querychat")?.configured_model || "",
       sim: "S0",
       sim_mode: "local",
       sim_protocol: "session",
@@ -910,7 +912,7 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
   const isProjectModel = isExternal && Boolean(product.project_key);
   const productModel = overrideModel ? requestedModel.trim() : product.model;
   const modelLabel = productModel && productModel !== "default" ? "请求模型 " + productModel : "由被测产品自行回答";
-  const isPaidQueryChat = isQueryChat && Boolean(cfg.querychat_model) && cfg.querychat_model !== "querychat-qwen2.5-3b";
+  const isPaidQueryChat = isQueryChat && Boolean(querychatModel) && querychatModel !== "querychat-qwen2.5-3b";
   const simulatorModel = userModel.trim() || profiles.data?.profiles?.[userMode]?.simulator;
   const scenarios = c.scenarios.filter((s) =>
     product.domain==="*" || (s.domain || "travel")===product.domain,
@@ -935,7 +937,7 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
     models: {...(simulatorModel && userMode !== "script" ? {simulator: simulatorModel} : {}), ...(judgeModel ? {judge: judgeModel} : {})},
     ...(overrideModel ? {product_model: requestedModel.trim()} : {}),
   } : isQueryChat
-    ? {mode: "querychat", product_id:productId, querychat_model: cfg.querychat_model, sim: "S0", judge: "rule", budget: isPaidQueryChat ? cfg.budget : 0, max_output: 600, retries: 0}
+    ? {mode: "querychat", product_id:productId, querychat_model: querychatModel, sim: "S0", judge: "rule", budget: isPaidQueryChat ? cfg.budget : 0, max_output: 600, retries: 0}
     : {...cfg,product_id:productId};
   const job = { project: c.project, scenarios: ids, settings };
   const [check, setCheck] = useState(0);
@@ -950,7 +952,7 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
     E(null);
     X("");
     if (!ids.length) return;
-    if ((isExternal && overrideModel && !requestedModel.trim()) || (isQueryChat && !cfg.querychat_model)) return;
+    if ((isExternal && overrideModel && !requestedModel.trim()) || (isQueryChat && !querychatModel)) return;
     api("estimate", job)
       .then((x) => alive && E(x))
       .catch((e) => alive && X(e.message));
@@ -1019,9 +1021,9 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
             </>}
             {isQueryChat && (
               <Field label="回答模型">
-                <select value={cfg.querychat_model} onChange={(e) => p("querychat_model", e.target.value)}>
+                <select value={querychatModel} onChange={(e) => setQuerychatModel(e.target.value)}>
                   <option value="" disabled>选择回答模型</option>
-                  {cfg.querychat_model === "deepseek-v4-pro" && <option value="deepseek-v4-pro">DeepSeek Pro · 已配置</option>}
+                  {querychatModel === "deepseek-v4-pro" && <option value="deepseek-v4-pro">DeepSeek Pro · 已配置</option>}
                   <option value="querychat-qwen2.5-3b">本地千问 Qwen2.5-3B</option>
                   <option value="deepseek-flash">DeepSeek Flash · API</option>
                 </select>
@@ -1185,7 +1187,7 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
             </small>
           </div>
           <p className="run-method">
-            {isExternal ? product.name + " · " + modelLabel + (product.connector==="aichat" ? " · "+product.endpoint : "") : isPaidQueryChat ? "QueryChat 将问题和查表结果发给所选 DeepSeek 模型，按实际调用量计费。" : isQueryChat && !cfg.querychat_model ? "请先选择用于本次测试的回答模型。" : isQueryChat ? "本地 Qwen2.5-3B 逐轮查表，保存回复和实际查询，并按场景核对人数。" : `${product.name} · ${modes[cfg.mode]} · ${simulatorNames[cfg.sim]}提问，${judgeNames[cfg.judge]}。`}
+            {isExternal ? product.name + " · " + modelLabel + (product.connector==="aichat" ? " · "+product.endpoint : "") : isPaidQueryChat ? "QueryChat 将问题和查表结果发给所选 DeepSeek 模型，按实际调用量计费。" : isQueryChat && !querychatModel ? "请先选择用于本次测试的回答模型。" : isQueryChat ? "本地 Qwen2.5-3B 逐轮查表，保存回复和实际查询，并按场景核对人数。" : `${product.name} · ${modes[cfg.mode]} · ${simulatorNames[cfg.sim]}提问，${judgeNames[cfg.judge]}。`}
           </p>
           {isExternal && <p>用户提问　{userMode === "script" ? "固定剧本（无模型）" : (userMode === "api" ? "远程模型" : "本地模型") + " · " + (simulatorModel || "服务默认配置")}</p>}
           {isExternal && userMode === "api" && est && <p>{userStyle === "S2" ? "远程模型只改写本轮台词，未通过检查会重试一次" : "远程提问模型会读取剧本和已有对话"}，预计提问费用 ¥{Number(est.simulator_estimated_cny).toFixed(4)}。</p>}
