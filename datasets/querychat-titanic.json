@@ -1,0 +1,123 @@
+[
+  {
+    "id": "querychat-titanic-three-turns-v1",
+    "title": "QueryChat · 中途修改舱位（三轮）",
+    "family": "querychat-titanic-pilot",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "统计指定舱位与性别的乘客人数",
+    "persona": "核查乘客名单的数据使用者",
+    "domain": "analytics",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "这张表里，三等舱一共有多少人？",
+        "events": [
+          {
+            "op": "scope",
+            "key": "",
+            "value": "乘客数据",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "舱位",
+            "value": "三等舱",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "required": [],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "只统计三等舱，人数为 491。"
+      },
+      {
+        "text": "只看其中的女性，有多少人？",
+        "events": [
+          {
+            "op": "add",
+            "key": "性别",
+            "value": "女性",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "required": [],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "保留三等舱，只统计女性，人数为 144。"
+      },
+      {
+        "text": "舱位改成一等舱，其他条件照旧。现在有多少人？",
+        "events": [
+          {
+            "op": "modify",
+            "key": "舱位",
+            "value": "一等舱",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "required": [],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "改成一等舱，保留女性条件，人数为 94。"
+      }
+    ],
+    "termination": "比较用户收到的人数、数据库返回和原表计数",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "querychat-titanic-explicit-control-v1",
+    "title": "QueryChat · 一次说全条件（对照）",
+    "family": "querychat-titanic-pilot",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "统计指定舱位与性别的乘客人数",
+    "persona": "核查乘客名单的数据使用者",
+    "domain": "analytics",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "这张表里，一等舱的女性有多少人？",
+        "events": [
+          {
+            "op": "scope",
+            "key": "",
+            "value": "乘客数据",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "舱位",
+            "value": "一等舱",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "性别",
+            "value": "女性",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "required": [],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "同时限定一等舱与女性，人数为 94。"
+      }
+    ],
+    "termination": "比较用户收到的人数、数据库返回和原表计数",
+    "review": "等待人工复核"
+  }
+]

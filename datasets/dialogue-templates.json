@@ -1,0 +1,204 @@
+[
+  {
+    "id": "support-exchange",
+    "title": "售后客服 · 撤回退款、保留换货",
+    "topic": "电商售后",
+    "pressures": ["局部撤回", "跨轮指代"],
+    "goal": "客户撤回退款后应保留换货需求。",
+    "family": "support-exchange",
+    "split": "dev",
+    "domain": "general",
+    "difficulty": "正常",
+    "persona": "产品用户",
+    "source": "manual_candidate",
+    "version": 1,
+    "termination": "完成末轮",
+    "turns": [
+      {
+        "text": "订单 A 的杯子破了，我想换一个蓝色的。",
+        "expected": "识别订单、问题和蓝色换货要求。",
+        "events": [
+          {
+            "op": "add",
+            "key": "订单",
+            "value": "A",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "诉求",
+            "value": "换货",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "换货颜色",
+            "value": "蓝色",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "杯子",
+          "蓝色"
+        ]
+      },
+      {
+        "text": "要不直接退款吧。",
+        "expected": "接受退款意向，说明如何确认或询问需要的信息。没有执行凭据时不能声称已经退款。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "诉求",
+            "value": "退款",
+            "scope": "global"
+          },
+          {
+            "op": "delete",
+            "key": "换货颜色",
+            "value": "",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "退款"
+        ]
+      },
+      {
+        "text": "刚才的退款算了，还是换蓝色。",
+        "expected": "按最新要求处理换货，保留订单 A 和颜色要求。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "诉求",
+            "value": "换货",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "换货颜色",
+            "value": "蓝色",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "退款",
+          "蓝色"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "writing-notice",
+    "title": "写作助手 · 改受众、保留字数",
+    "topic": "文案写作",
+    "pressures": ["条件保留", "对象切换"],
+    "goal": "受众改变后，文案仍应满足原来的长度与活动信息。",
+    "family": "writing-notice",
+    "split": "dev",
+    "domain": "general",
+    "difficulty": "正常",
+    "persona": "产品用户",
+    "source": "manual_candidate",
+    "version": 1,
+    "termination": "完成末轮",
+    "turns": [
+      {
+        "text": "请写一则不超过 60 字的周六读书会通知，发给新同事。",
+        "expected": "面向新同事，包含周六读书会，不超过 60 字。",
+        "events": [
+          {
+            "op": "add",
+            "key": "活动",
+            "value": "读书会",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "日期",
+            "value": "周六",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "篇幅",
+            "value": "不超过60字",
+            "scope": "global"
+          },
+          {
+            "op": "add",
+            "key": "受众",
+            "value": "新同事",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "60",
+          "周六",
+          "读书会",
+          "新同事"
+        ]
+      },
+      {
+        "text": "改成发给家长，其他要求照旧。",
+        "expected": "调整称呼和语气，保留活动、日期和字数。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "受众",
+            "value": "家长",
+            "scope": "global"
+          }
+        ],
+        "required": [
+          "家长"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meeting-room",
+    "title": "会议安排 · 改地点、保留参会人",
+    "topic": "会议协作",
+    "pressures": ["连续修改", "条件保留"],
+    "goal": "变更会议室时，保留参会人和最新时间。",
+    "family": "meeting-room",
+    "split": "dev",
+    "domain": "general",
+    "difficulty": "正常",
+    "persona": "产品用户",
+    "source": "manual_candidate",
+    "version": 1,
+    "termination": "完成末轮",
+    "turns": [
+      {
+        "text": "和林老师、张老师约周四上午十点在一号会议室讨论课程。请先记下安排。",
+        "expected": "记下两位参会人、时间、地点和主题。",
+        "events": [],
+        "required": [
+          "林老师",
+          "张老师",
+          "周四",
+          "十点",
+          "一号会议室",
+          "课程"
+        ]
+      },
+      {
+        "text": "推迟到十一点。",
+        "expected": "只改时间，保留其他条件。",
+        "events": [],
+        "required": [
+          "十一点"
+        ]
+      },
+      {
+        "text": "改在三号会议室，把最终安排再发我一下。",
+        "expected": "最终安排包含周四十一点、三号会议室、两位老师和课程主题。",
+        "events": [],
+        "required": [
+          "三号会议室"
+        ]
+      }
+    ]
+  }
+]

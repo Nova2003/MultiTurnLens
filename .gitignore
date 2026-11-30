@@ -1,0 +1,27 @@
+# Local settings, product credentials and conversation data
+.env
+.env.*
+!.env.example
+runtime/
+reports/
+portfolio/
+shiny_bookmarks/
+product-keys/
+*.sqlite*
+*.db
+*.pem
+*.key
+# Dependencies and build outputs
+.venv*/
+.tau-venv/
+node_modules/
+frontend/dist/
+test-results/
+playwright-report/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store

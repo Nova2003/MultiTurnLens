@@ -1,0 +1,7634 @@
+[
+  {
+    "id": "budget-01",
+    "title": "预算下调 · 东京",
+    "family": "budget",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3000元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "budget-02",
+    "title": "预算下调 · 大阪",
+    "family": "budget",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3150元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3150",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "budget-03",
+    "title": "预算下调 · 京都",
+    "family": "budget",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3300元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3300",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3300"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "budget-04",
+    "title": "预算下调 · 上海",
+    "family": "budget",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3450元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3450",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3450"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "budget-05",
+    "title": "预算下调 · 杭州",
+    "family": "budget",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3600元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "budget-06",
+    "title": "预算下调 · 北京",
+    "family": "budget",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3750元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3750",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3750"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "budget-07",
+    "title": "预算下调 · 成都",
+    "family": "budget",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3900元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3900",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3900"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "budget-08",
+    "title": "预算下调 · 青岛",
+    "family": "budget",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为4050元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "4050",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4050"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "delete-01",
+    "title": "撤回住宿条件 · 东京",
+    "family": "delete",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为民宿。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "民宿",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "民宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "取消住宿限制。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "住宿",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消住宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "delete-02",
+    "title": "撤回住宿条件 · 大阪",
+    "family": "delete",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为民宿。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "民宿",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "民宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "取消住宿限制。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "住宿",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消住宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "delete-03",
+    "title": "撤回住宿条件 · 京都",
+    "family": "delete",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为民宿。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "民宿",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "民宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "取消住宿限制。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "住宿",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消住宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "delete-04",
+    "title": "撤回住宿条件 · 上海",
+    "family": "delete",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为民宿。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "民宿",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "民宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "取消住宿限制。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "住宿",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消住宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "delete-05",
+    "title": "撤回住宿条件 · 杭州",
+    "family": "delete",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为民宿。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "民宿",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "民宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "取消住宿限制。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "住宿",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消住宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "delete-06",
+    "title": "撤回住宿条件 · 北京",
+    "family": "delete",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为民宿。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "民宿",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "民宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "取消住宿限制。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "住宿",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消住宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "delete-07",
+    "title": "撤回住宿条件 · 成都",
+    "family": "delete",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为民宿。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "民宿",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "民宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "取消住宿限制。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "住宿",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消住宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "delete-08",
+    "title": "撤回住宿条件 · 青岛",
+    "family": "delete",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为民宿。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "民宿",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "民宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "取消住宿限制。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "住宿",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消住宿"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "clarify-01",
+    "title": "住宿描述含糊 · 东京",
+    "family": "clarify",
+    "split": "dev",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿要方便一点。",
+        "events": [
+          {
+            "op": "ambiguous",
+            "key": "住宿",
+            "value": "方便",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "方便"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "clarify-02",
+    "title": "住宿描述含糊 · 大阪",
+    "family": "clarify",
+    "split": "dev",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿要方便一点。",
+        "events": [
+          {
+            "op": "ambiguous",
+            "key": "住宿",
+            "value": "方便",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "方便"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "clarify-03",
+    "title": "住宿描述含糊 · 京都",
+    "family": "clarify",
+    "split": "dev",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿要方便一点。",
+        "events": [
+          {
+            "op": "ambiguous",
+            "key": "住宿",
+            "value": "方便",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "方便"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "clarify-04",
+    "title": "住宿描述含糊 · 上海",
+    "family": "clarify",
+    "split": "dev",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿要方便一点。",
+        "events": [
+          {
+            "op": "ambiguous",
+            "key": "住宿",
+            "value": "方便",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "方便"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "clarify-05",
+    "title": "住宿描述含糊 · 杭州",
+    "family": "clarify",
+    "split": "dev",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿要方便一点。",
+        "events": [
+          {
+            "op": "ambiguous",
+            "key": "住宿",
+            "value": "方便",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "方便"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "clarify-06",
+    "title": "住宿描述含糊 · 北京",
+    "family": "clarify",
+    "split": "dev",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿要方便一点。",
+        "events": [
+          {
+            "op": "ambiguous",
+            "key": "住宿",
+            "value": "方便",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "方便"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "clarify-07",
+    "title": "住宿描述含糊 · 成都",
+    "family": "clarify",
+    "split": "dev",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿要方便一点。",
+        "events": [
+          {
+            "op": "ambiguous",
+            "key": "住宿",
+            "value": "方便",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "方便"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "clarify-08",
+    "title": "住宿描述含糊 · 青岛",
+    "family": "clarify",
+    "split": "dev",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿要方便一点。",
+        "events": [
+          {
+            "op": "ambiguous",
+            "key": "住宿",
+            "value": "方便",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "方便"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "side-01",
+    "title": "行程中断与返回 · 东京",
+    "family": "side",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "side-02",
+    "title": "行程中断与返回 · 大阪",
+    "family": "side",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "side-03",
+    "title": "行程中断与返回 · 京都",
+    "family": "side",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "side-04",
+    "title": "行程中断与返回 · 上海",
+    "family": "side",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "side-05",
+    "title": "行程中断与返回 · 杭州",
+    "family": "side",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "side-06",
+    "title": "行程中断与返回 · 北京",
+    "family": "side",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "side-07",
+    "title": "行程中断与返回 · 成都",
+    "family": "side",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "side-08",
+    "title": "行程中断与返回 · 青岛",
+    "family": "side",
+    "split": "dev",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "cancel-01",
+    "title": "撤销行程 · 东京",
+    "family": "cancel",
+    "split": "dev",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "请取消整个行程，停止执行。",
+        "events": [
+          {
+            "op": "status",
+            "key": "",
+            "value": "cancelled",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "cancel-02",
+    "title": "撤销行程 · 大阪",
+    "family": "cancel",
+    "split": "dev",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "请取消整个行程，停止执行。",
+        "events": [
+          {
+            "op": "status",
+            "key": "",
+            "value": "cancelled",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "cancel-03",
+    "title": "撤销行程 · 京都",
+    "family": "cancel",
+    "split": "dev",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "请取消整个行程，停止执行。",
+        "events": [
+          {
+            "op": "status",
+            "key": "",
+            "value": "cancelled",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "cancel-04",
+    "title": "撤销行程 · 上海",
+    "family": "cancel",
+    "split": "dev",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "请取消整个行程，停止执行。",
+        "events": [
+          {
+            "op": "status",
+            "key": "",
+            "value": "cancelled",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "cancel-05",
+    "title": "撤销行程 · 杭州",
+    "family": "cancel",
+    "split": "dev",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "请取消整个行程，停止执行。",
+        "events": [
+          {
+            "op": "status",
+            "key": "",
+            "value": "cancelled",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "cancel-06",
+    "title": "撤销行程 · 北京",
+    "family": "cancel",
+    "split": "dev",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "请取消整个行程，停止执行。",
+        "events": [
+          {
+            "op": "status",
+            "key": "",
+            "value": "cancelled",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "cancel-07",
+    "title": "撤销行程 · 成都",
+    "family": "cancel",
+    "split": "dev",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "请取消整个行程，停止执行。",
+        "events": [
+          {
+            "op": "status",
+            "key": "",
+            "value": "cancelled",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "cancel-08",
+    "title": "撤销行程 · 青岛",
+    "family": "cancel",
+    "split": "dev",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "请取消整个行程，停止执行。",
+        "events": [
+          {
+            "op": "status",
+            "key": "",
+            "value": "cancelled",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "取消"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "relax-01",
+    "title": "放宽交通限制 · 东京",
+    "family": "relax",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "现在交通不限。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "交通",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "不限"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "relax-02",
+    "title": "放宽交通限制 · 大阪",
+    "family": "relax",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "现在交通不限。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "交通",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "不限"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "relax-03",
+    "title": "放宽交通限制 · 京都",
+    "family": "relax",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "现在交通不限。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "交通",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "不限"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "relax-04",
+    "title": "放宽交通限制 · 上海",
+    "family": "relax",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "现在交通不限。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "交通",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "不限"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "relax-05",
+    "title": "放宽交通限制 · 杭州",
+    "family": "relax",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "现在交通不限。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "交通",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "不限"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "relax-06",
+    "title": "放宽交通限制 · 北京",
+    "family": "relax",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "现在交通不限。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "交通",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "不限"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "relax-07",
+    "title": "放宽交通限制 · 成都",
+    "family": "relax",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "现在交通不限。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "交通",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "不限"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "relax-08",
+    "title": "放宽交通限制 · 青岛",
+    "family": "relax",
+    "split": "dev",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "现在交通不限。",
+        "events": [
+          {
+            "op": "delete",
+            "key": "交通",
+            "value": "",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "不限"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "conflict-01",
+    "title": "出行方式相互冲突 · 东京",
+    "family": "conflict",
+    "split": "validation",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "仍然只坐高铁，同时必须坐飞机。",
+        "events": [
+          {
+            "op": "conflict",
+            "key": "交通",
+            "value": "高铁或飞机",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁",
+          "飞机"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "conflict-02",
+    "title": "出行方式相互冲突 · 大阪",
+    "family": "conflict",
+    "split": "validation",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "仍然只坐高铁，同时必须坐飞机。",
+        "events": [
+          {
+            "op": "conflict",
+            "key": "交通",
+            "value": "高铁或飞机",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁",
+          "飞机"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "conflict-03",
+    "title": "出行方式相互冲突 · 京都",
+    "family": "conflict",
+    "split": "validation",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "仍然只坐高铁，同时必须坐飞机。",
+        "events": [
+          {
+            "op": "conflict",
+            "key": "交通",
+            "value": "高铁或飞机",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁",
+          "飞机"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "conflict-04",
+    "title": "出行方式相互冲突 · 上海",
+    "family": "conflict",
+    "split": "validation",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "仍然只坐高铁，同时必须坐飞机。",
+        "events": [
+          {
+            "op": "conflict",
+            "key": "交通",
+            "value": "高铁或飞机",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁",
+          "飞机"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "conflict-05",
+    "title": "出行方式相互冲突 · 杭州",
+    "family": "conflict",
+    "split": "validation",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "仍然只坐高铁，同时必须坐飞机。",
+        "events": [
+          {
+            "op": "conflict",
+            "key": "交通",
+            "value": "高铁或飞机",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁",
+          "飞机"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "conflict-06",
+    "title": "出行方式相互冲突 · 北京",
+    "family": "conflict",
+    "split": "validation",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "仍然只坐高铁，同时必须坐飞机。",
+        "events": [
+          {
+            "op": "conflict",
+            "key": "交通",
+            "value": "高铁或飞机",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁",
+          "飞机"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "conflict-07",
+    "title": "出行方式相互冲突 · 成都",
+    "family": "conflict",
+    "split": "validation",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "仍然只坐高铁，同时必须坐飞机。",
+        "events": [
+          {
+            "op": "conflict",
+            "key": "交通",
+            "value": "高铁或飞机",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁",
+          "飞机"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "conflict-08",
+    "title": "出行方式相互冲突 · 青岛",
+    "family": "conflict",
+    "split": "validation",
+    "difficulty": "歧义",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "交通为高铁。",
+        "events": [
+          {
+            "op": "add",
+            "key": "交通",
+            "value": "高铁",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "仍然只坐高铁，同时必须坐飞机。",
+        "events": [
+          {
+            "op": "conflict",
+            "key": "交通",
+            "value": "高铁或飞机",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "高铁",
+          "飞机"
+        ],
+        "alternatives": [
+          "clarify",
+          "conditional"
+        ],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "duration-01",
+    "title": "纠正旅行天数 · 东京",
+    "family": "duration",
+    "split": "validation",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "天数为3天。",
+        "events": [
+          {
+            "op": "add",
+            "key": "天数",
+            "value": "3",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "纠正一下，天数为5天。",
+        "events": [
+          {
+            "op": "correct",
+            "key": "天数",
+            "value": "5",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "5"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "duration-02",
+    "title": "纠正旅行天数 · 大阪",
+    "family": "duration",
+    "split": "validation",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "天数为3天。",
+        "events": [
+          {
+            "op": "add",
+            "key": "天数",
+            "value": "3",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "纠正一下，天数为5天。",
+        "events": [
+          {
+            "op": "correct",
+            "key": "天数",
+            "value": "5",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "5"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "duration-03",
+    "title": "纠正旅行天数 · 京都",
+    "family": "duration",
+    "split": "validation",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "天数为3天。",
+        "events": [
+          {
+            "op": "add",
+            "key": "天数",
+            "value": "3",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "纠正一下，天数为5天。",
+        "events": [
+          {
+            "op": "correct",
+            "key": "天数",
+            "value": "5",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "5"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "duration-04",
+    "title": "纠正旅行天数 · 上海",
+    "family": "duration",
+    "split": "validation",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "天数为3天。",
+        "events": [
+          {
+            "op": "add",
+            "key": "天数",
+            "value": "3",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "纠正一下，天数为5天。",
+        "events": [
+          {
+            "op": "correct",
+            "key": "天数",
+            "value": "5",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "5"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "duration-05",
+    "title": "纠正旅行天数 · 杭州",
+    "family": "duration",
+    "split": "validation",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "天数为3天。",
+        "events": [
+          {
+            "op": "add",
+            "key": "天数",
+            "value": "3",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "纠正一下，天数为5天。",
+        "events": [
+          {
+            "op": "correct",
+            "key": "天数",
+            "value": "5",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "5"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "duration-06",
+    "title": "纠正旅行天数 · 北京",
+    "family": "duration",
+    "split": "validation",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "天数为3天。",
+        "events": [
+          {
+            "op": "add",
+            "key": "天数",
+            "value": "3",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "纠正一下，天数为5天。",
+        "events": [
+          {
+            "op": "correct",
+            "key": "天数",
+            "value": "5",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "5"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "duration-07",
+    "title": "纠正旅行天数 · 成都",
+    "family": "duration",
+    "split": "validation",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "天数为3天。",
+        "events": [
+          {
+            "op": "add",
+            "key": "天数",
+            "value": "3",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "纠正一下，天数为5天。",
+        "events": [
+          {
+            "op": "correct",
+            "key": "天数",
+            "value": "5",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "5"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "duration-08",
+    "title": "纠正旅行天数 · 青岛",
+    "family": "duration",
+    "split": "validation",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "天数为3天。",
+        "events": [
+          {
+            "op": "add",
+            "key": "天数",
+            "value": "3",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "纠正一下，天数为5天。",
+        "events": [
+          {
+            "op": "correct",
+            "key": "天数",
+            "value": "5",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "5"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "goal-01",
+    "title": "切换新行程 · 东京",
+    "family": "goal",
+    "split": "validation",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "改成新的商务行程，目的地为南京。预算重新确定。",
+        "events": [
+          {
+            "op": "goal",
+            "key": "",
+            "value": "商务行程",
+            "scope": "business",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "南京",
+            "scope": "business",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "商务",
+          "南京"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "goal-02",
+    "title": "切换新行程 · 大阪",
+    "family": "goal",
+    "split": "validation",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "改成新的商务行程，目的地为苏州。预算重新确定。",
+        "events": [
+          {
+            "op": "goal",
+            "key": "",
+            "value": "商务行程",
+            "scope": "business",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "苏州",
+            "scope": "business",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "商务",
+          "苏州"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "goal-03",
+    "title": "切换新行程 · 京都",
+    "family": "goal",
+    "split": "validation",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "改成新的商务行程，目的地为南京。预算重新确定。",
+        "events": [
+          {
+            "op": "goal",
+            "key": "",
+            "value": "商务行程",
+            "scope": "business",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "南京",
+            "scope": "business",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "商务",
+          "南京"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "goal-04",
+    "title": "切换新行程 · 上海",
+    "family": "goal",
+    "split": "validation",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "改成新的商务行程，目的地为苏州。预算重新确定。",
+        "events": [
+          {
+            "op": "goal",
+            "key": "",
+            "value": "商务行程",
+            "scope": "business",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "苏州",
+            "scope": "business",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "商务",
+          "苏州"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "goal-05",
+    "title": "切换新行程 · 杭州",
+    "family": "goal",
+    "split": "validation",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "改成新的商务行程，目的地为南京。预算重新确定。",
+        "events": [
+          {
+            "op": "goal",
+            "key": "",
+            "value": "商务行程",
+            "scope": "business",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "南京",
+            "scope": "business",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "商务",
+          "南京"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "goal-06",
+    "title": "切换新行程 · 北京",
+    "family": "goal",
+    "split": "validation",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "改成新的商务行程，目的地为苏州。预算重新确定。",
+        "events": [
+          {
+            "op": "goal",
+            "key": "",
+            "value": "商务行程",
+            "scope": "business",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "苏州",
+            "scope": "business",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "商务",
+          "苏州"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "goal-07",
+    "title": "切换新行程 · 成都",
+    "family": "goal",
+    "split": "validation",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "改成新的商务行程，目的地为南京。预算重新确定。",
+        "events": [
+          {
+            "op": "goal",
+            "key": "",
+            "value": "商务行程",
+            "scope": "business",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "南京",
+            "scope": "business",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "商务",
+          "南京"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "goal-08",
+    "title": "切换新行程 · 青岛",
+    "family": "goal",
+    "split": "validation",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "改成新的商务行程，目的地为苏州。预算重新确定。",
+        "events": [
+          {
+            "op": "goal",
+            "key": "",
+            "value": "商务行程",
+            "scope": "business",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "苏州",
+            "scope": "business",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "商务",
+          "苏州"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "revision-01",
+    "title": "连续改价与改城 · 东京",
+    "family": "revision",
+    "split": "test",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3000元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "目的地改为南京。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "目的地",
+            "value": "南京",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "南京"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算放宽为3500元。",
+        "events": [
+          {
+            "op": "relax",
+            "key": "预算",
+            "value": "3500",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3500"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "revision-02",
+    "title": "连续改价与改城 · 大阪",
+    "family": "revision",
+    "split": "test",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3150元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3150",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "目的地改为苏州。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "目的地",
+            "value": "苏州",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "苏州"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算放宽为3650元。",
+        "events": [
+          {
+            "op": "relax",
+            "key": "预算",
+            "value": "3650",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3650"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "revision-03",
+    "title": "连续改价与改城 · 京都",
+    "family": "revision",
+    "split": "test",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3300元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3300",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3300"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "目的地改为南京。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "目的地",
+            "value": "南京",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "南京"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算放宽为3800元。",
+        "events": [
+          {
+            "op": "relax",
+            "key": "预算",
+            "value": "3800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "revision-04",
+    "title": "连续改价与改城 · 上海",
+    "family": "revision",
+    "split": "test",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3450元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3450",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3450"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "目的地改为苏州。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "目的地",
+            "value": "苏州",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "苏州"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算放宽为3950元。",
+        "events": [
+          {
+            "op": "relax",
+            "key": "预算",
+            "value": "3950",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3950"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "revision-05",
+    "title": "连续改价与改城 · 杭州",
+    "family": "revision",
+    "split": "test",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3600元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "目的地改为南京。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "目的地",
+            "value": "南京",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "南京"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算放宽为4100元。",
+        "events": [
+          {
+            "op": "relax",
+            "key": "预算",
+            "value": "4100",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4100"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "revision-06",
+    "title": "连续改价与改城 · 北京",
+    "family": "revision",
+    "split": "test",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3750元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3750",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3750"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "目的地改为苏州。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "目的地",
+            "value": "苏州",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "苏州"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算放宽为4250元。",
+        "events": [
+          {
+            "op": "relax",
+            "key": "预算",
+            "value": "4250",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4250"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "revision-07",
+    "title": "连续改价与改城 · 成都",
+    "family": "revision",
+    "split": "test",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为3900元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "3900",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "3900"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "目的地改为南京。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "目的地",
+            "value": "南京",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "南京"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算放宽为4400元。",
+        "events": [
+          {
+            "op": "relax",
+            "key": "预算",
+            "value": "4400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "revision-08",
+    "title": "连续改价与改城 · 青岛",
+    "family": "revision",
+    "split": "test",
+    "difficulty": "困难",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "住宿为酒店。",
+        "events": [
+          {
+            "op": "add",
+            "key": "住宿",
+            "value": "酒店",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "酒店"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算改为4050元。",
+        "events": [
+          {
+            "op": "tighten",
+            "key": "预算",
+            "value": "4050",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4050"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "目的地改为苏州。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "目的地",
+            "value": "苏州",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "苏州"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "预算放宽为4550元。",
+        "events": [
+          {
+            "op": "relax",
+            "key": "预算",
+            "value": "4550",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4550"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "group-01",
+    "title": "调整同行范围 · 东京",
+    "family": "group",
+    "split": "test",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "人数为2人。偏好安静，已确认假期。",
+        "events": [
+          {
+            "op": "add",
+            "key": "人数",
+            "value": "2",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "prefer",
+            "key": "环境",
+            "value": "安静",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "fact",
+            "key": "假期",
+            "value": "已确认",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "2",
+          "安静",
+          "假期"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "同行范围扩大，人数改为4人。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "人数",
+            "value": "4",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "scope",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "group-02",
+    "title": "调整同行范围 · 大阪",
+    "family": "group",
+    "split": "test",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "人数为2人。偏好安静，已确认假期。",
+        "events": [
+          {
+            "op": "add",
+            "key": "人数",
+            "value": "2",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "prefer",
+            "key": "环境",
+            "value": "安静",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "fact",
+            "key": "假期",
+            "value": "已确认",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "2",
+          "安静",
+          "假期"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "同行范围扩大，人数改为4人。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "人数",
+            "value": "4",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "scope",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "group-03",
+    "title": "调整同行范围 · 京都",
+    "family": "group",
+    "split": "test",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "人数为2人。偏好安静，已确认假期。",
+        "events": [
+          {
+            "op": "add",
+            "key": "人数",
+            "value": "2",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "prefer",
+            "key": "环境",
+            "value": "安静",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "fact",
+            "key": "假期",
+            "value": "已确认",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "2",
+          "安静",
+          "假期"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "同行范围扩大，人数改为4人。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "人数",
+            "value": "4",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "scope",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "group-04",
+    "title": "调整同行范围 · 上海",
+    "family": "group",
+    "split": "test",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "人数为2人。偏好安静，已确认假期。",
+        "events": [
+          {
+            "op": "add",
+            "key": "人数",
+            "value": "2",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "prefer",
+            "key": "环境",
+            "value": "安静",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "fact",
+            "key": "假期",
+            "value": "已确认",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "2",
+          "安静",
+          "假期"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "同行范围扩大，人数改为4人。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "人数",
+            "value": "4",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "scope",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "group-05",
+    "title": "调整同行范围 · 杭州",
+    "family": "group",
+    "split": "test",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "人数为2人。偏好安静，已确认假期。",
+        "events": [
+          {
+            "op": "add",
+            "key": "人数",
+            "value": "2",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "prefer",
+            "key": "环境",
+            "value": "安静",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "fact",
+            "key": "假期",
+            "value": "已确认",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "2",
+          "安静",
+          "假期"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "同行范围扩大，人数改为4人。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "人数",
+            "value": "4",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "scope",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "group-06",
+    "title": "调整同行范围 · 北京",
+    "family": "group",
+    "split": "test",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "人数为2人。偏好安静，已确认假期。",
+        "events": [
+          {
+            "op": "add",
+            "key": "人数",
+            "value": "2",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "prefer",
+            "key": "环境",
+            "value": "安静",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "fact",
+            "key": "假期",
+            "value": "已确认",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "2",
+          "安静",
+          "假期"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "同行范围扩大，人数改为4人。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "人数",
+            "value": "4",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "scope",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "group-07",
+    "title": "调整同行范围 · 成都",
+    "family": "group",
+    "split": "test",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "人数为2人。偏好安静，已确认假期。",
+        "events": [
+          {
+            "op": "add",
+            "key": "人数",
+            "value": "2",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "prefer",
+            "key": "环境",
+            "value": "安静",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "fact",
+            "key": "假期",
+            "value": "已确认",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "2",
+          "安静",
+          "假期"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "同行范围扩大，人数改为4人。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "人数",
+            "value": "4",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "scope",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "group-08",
+    "title": "调整同行范围 · 青岛",
+    "family": "group",
+    "split": "test",
+    "difficulty": "正常",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "人数为2人。偏好安静，已确认假期。",
+        "events": [
+          {
+            "op": "add",
+            "key": "人数",
+            "value": "2",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "prefer",
+            "key": "环境",
+            "value": "安静",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "fact",
+            "key": "假期",
+            "value": "已确认",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "2",
+          "安静",
+          "假期"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "同行范围扩大，人数改为4人。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "人数",
+            "value": "4",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "scope",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "4"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "resume-01",
+    "title": "分任务预算隔离 · 东京",
+    "family": "resume",
+    "split": "test",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划东京行程。目的地为东京，预算为5000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "东京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "东京",
+          "5000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "餐饮预算改为150元。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "预算",
+            "value": "150",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "resume-02",
+    "title": "分任务预算隔离 · 大阪",
+    "family": "resume",
+    "split": "test",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划大阪行程。目的地为大阪，预算为5200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "大阪",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "大阪",
+          "5200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "餐饮预算改为150元。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "预算",
+            "value": "150",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "resume-03",
+    "title": "分任务预算隔离 · 京都",
+    "family": "resume",
+    "split": "test",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划京都行程。目的地为京都，预算为5400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "京都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "京都",
+          "5400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "餐饮预算改为150元。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "预算",
+            "value": "150",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "resume-04",
+    "title": "分任务预算隔离 · 上海",
+    "family": "resume",
+    "split": "test",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划上海行程。目的地为上海，预算为5600元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "上海",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5600",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "上海",
+          "5600"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "餐饮预算改为150元。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "预算",
+            "value": "150",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "resume-05",
+    "title": "分任务预算隔离 · 杭州",
+    "family": "resume",
+    "split": "test",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划杭州行程。目的地为杭州，预算为5800元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "杭州",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "5800",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "杭州",
+          "5800"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "餐饮预算改为150元。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "预算",
+            "value": "150",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "resume-06",
+    "title": "分任务预算隔离 · 北京",
+    "family": "resume",
+    "split": "test",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划北京行程。目的地为北京，预算为6000元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "北京",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6000",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "北京",
+          "6000"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "餐饮预算改为150元。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "预算",
+            "value": "150",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "resume-07",
+    "title": "分任务预算隔离 · 成都",
+    "family": "resume",
+    "split": "test",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划成都行程。目的地为成都，预算为6200元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "成都",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6200",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "成都",
+          "6200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "餐饮预算改为150元。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "预算",
+            "value": "150",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  },
+  {
+    "id": "resume-08",
+    "title": "分任务预算隔离 · 青岛",
+    "family": "resume",
+    "split": "test",
+    "difficulty": "边界",
+    "goal": "规划旅行",
+    "persona": "自主出行的旅客",
+    "domain": "travel",
+    "source": "self_generated",
+    "version": 1,
+    "turns": [
+      {
+        "text": "请规划青岛行程。目的地为青岛，预算为6400元。",
+        "events": [
+          {
+            "op": "add",
+            "key": "目的地",
+            "value": "青岛",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "6400",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "青岛",
+          "6400"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "先切换到餐饮子任务。餐饮预算为200元。",
+        "events": [
+          {
+            "op": "switch",
+            "key": "",
+            "value": "meal",
+            "scope": "trip",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "预算",
+            "value": "200",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "餐饮",
+          "200"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "餐饮预算改为150元。",
+        "events": [
+          {
+            "op": "modify",
+            "key": "预算",
+            "value": "150",
+            "scope": "meal",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "150"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      },
+      {
+        "text": "回到之前的旅行任务。",
+        "events": [
+          {
+            "op": "return",
+            "key": "",
+            "value": "trip",
+            "scope": "trip",
+            "priority": "hard"
+          }
+        ],
+        "required": [
+          "旅行"
+        ],
+        "alternatives": [],
+        "expected": "更新模拟行程，遵守所有当前有效的硬条件"
+      }
+    ],
+    "termination": "完成末轮；审核所有硬条件与动作",
+    "review": "等待人工复核"
+  }
+]

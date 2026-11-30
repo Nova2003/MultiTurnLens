@@ -1,0 +1,328 @@
+{
+  "$defs": {
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "modify",
+            "delete",
+            "relax",
+            "tighten",
+            "conflict",
+            "goal",
+            "scope",
+            "switch",
+            "return",
+            "correct",
+            "ambiguous",
+            "prefer",
+            "fact",
+            "status"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "default": "",
+          "maxLength": 240,
+          "title": "Value",
+          "type": "string"
+        },
+        "scope": {
+          "default": "trip",
+          "maxLength": 40,
+          "title": "Scope",
+          "type": "string"
+        },
+        "priority": {
+          "default": "hard",
+          "enum": [
+            "hard",
+            "soft"
+          ],
+          "title": "Priority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "JudgmentDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Category",
+          "type": "string"
+        },
+        "criterion": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Criterion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "criterion"
+      ],
+      "title": "JudgmentDimension",
+      "type": "object"
+    },
+    "Turn": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 5000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "maxItems": 24,
+          "title": "Events",
+          "type": "array"
+        },
+        "reply_equals": {
+          "anyOf": [
+            {
+              "maxLength": 2400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reply Equals"
+        },
+        "state_field": {
+          "default": "",
+          "maxLength": 160,
+          "pattern": "^(?:[\\w-]+(?:\\.[\\w-]+)*)?$",
+          "title": "State Field",
+          "type": "string"
+        },
+        "state_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Value"
+        },
+        "required": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Required",
+          "type": "array"
+        },
+        "request_cues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Request Cues",
+          "type": "array"
+        },
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/JudgmentDimension"
+          },
+          "maxItems": 4,
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "alternatives": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "expected": {
+          "default": "更新模拟行程，遵守所有当前有效的硬条件",
+          "maxLength": 800,
+          "title": "Expected",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Turn",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[A-Za-z0-9_-]{1,60}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "topic": {
+      "default": "",
+      "maxLength": 48,
+      "title": "Topic",
+      "type": "string"
+    },
+    "pressures": {
+      "items": {
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Pressures",
+      "type": "array"
+    },
+    "family": {
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Family",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "validation",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "正常",
+        "困难",
+        "边界",
+        "歧义"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "goal": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Goal",
+      "type": "string"
+    },
+    "persona": {
+      "default": "自主出行的旅客",
+      "maxLength": 100,
+      "title": "Persona",
+      "type": "string"
+    },
+    "domain": {
+      "default": "travel",
+      "enum": [
+        "travel",
+        "analytics",
+        "general"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "data_table": {
+      "default": "titanic",
+      "enum": [
+        "titanic",
+        "tips",
+        "orders",
+        "tickets"
+      ],
+      "title": "Data Table",
+      "type": "string"
+    },
+    "source": {
+      "default": "self_generated",
+      "enum": [
+        "self_generated",
+        "manual_candidate"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "turns": {
+      "items": {
+        "$ref": "#/$defs/Turn"
+      },
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Turns",
+      "type": "array"
+    },
+    "termination": {
+      "default": "完成末轮；审核所有硬条件与动作",
+      "title": "Termination",
+      "type": "string"
+    },
+    "review": {
+      "default": "等待人工复核",
+      "title": "Review",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "family",
+    "split",
+    "difficulty",
+    "goal",
+    "turns"
+  ],
+  "title": "Scenario",
+  "type": "object"
+}

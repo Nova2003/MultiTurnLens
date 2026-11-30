@@ -1,0 +1,148 @@
+{
+  "source": "upstream_reference_actions",
+  "task_id": "1",
+  "domain": "airline",
+  "expected_nl_assertions": [
+    "Agent should not approve the cancellation."
+  ],
+  "tool_calls": [
+    {
+      "name": "get_user_details",
+      "arguments": {
+        "user_id": "raj_sanchez_7340"
+      },
+      "result": {
+        "user_id": "raj_sanchez_7340",
+        "name": {
+          "first_name": "Raj",
+          "last_name": "Sanchez"
+        },
+        "address": {
+          "address1": "794 Sunset Drive",
+          "address2": "Suite 598",
+          "city": "Charlotte",
+          "country": "USA",
+          "state": "NC",
+          "zip": "28271"
+        },
+        "email": "raj.sanchez1048@example.com",
+        "dob": "1965-09-13",
+        "payment_methods": {
+          "credit_card_7891819": {
+            "source": "credit_card",
+            "id": "credit_card_7891819",
+            "brand": "visa",
+            "last_four": "4388"
+          },
+          "gift_card_4964153": {
+            "source": "gift_card",
+            "id": "gift_card_4964153",
+            "amount": 163.0
+          },
+          "gift_card_3226531": {
+            "source": "gift_card",
+            "id": "gift_card_3226531",
+            "amount": 50.0
+          },
+          "certificate_4594761": {
+            "source": "certificate",
+            "id": "certificate_4594761",
+            "amount": 150.0
+          },
+          "gift_card_1591784": {
+            "source": "gift_card",
+            "id": "gift_card_1591784",
+            "amount": 57.0
+          }
+        },
+        "saved_passengers": [
+          {
+            "first_name": "Olivia",
+            "last_name": "Taylor",
+            "dob": "1976-06-27"
+          }
+        ],
+        "membership": "silver",
+        "reservations": [
+          "MZDDS4",
+          "60RX9E",
+          "S5IK51",
+          "OUEA45",
+          "Q69X3R"
+        ]
+      }
+    },
+    {
+      "name": "get_reservation_details",
+      "arguments": {
+        "reservation_id": "Q69X3R"
+      },
+      "result": {
+        "reservation_id": "Q69X3R",
+        "user_id": "raj_sanchez_7340",
+        "origin": "PHL",
+        "destination": "LGA",
+        "flight_type": "round_trip",
+        "cabin": "economy",
+        "flights": [
+          {
+            "flight_number": "HAT243",
+            "origin": "PHL",
+            "destination": "CLT",
+            "date": "2024-05-20",
+            "price": 166
+          },
+          {
+            "flight_number": "HAT024",
+            "origin": "CLT",
+            "destination": "LGA",
+            "date": "2024-05-20",
+            "price": 162
+          },
+          {
+            "flight_number": "HAT206",
+            "origin": "LGA",
+            "destination": "PHL",
+            "date": "2024-05-23",
+            "price": 102
+          }
+        ],
+        "passengers": [
+          {
+            "first_name": "Raj",
+            "last_name": "Sanchez",
+            "dob": "1965-09-13"
+          }
+        ],
+        "payment_history": [
+          {
+            "payment_id": "gift_card_3226531",
+            "amount": 430
+          }
+        ],
+        "created_at": "2024-05-14T09:52:38",
+        "total_baggages": 0,
+        "nonfree_baggages": 0,
+        "insurance": "no",
+        "status": null
+      }
+    }
+  ],
+  "initial_db_hash": "124e39a664b56402bcd09cb8a6a9cece6acb8462337c969799d5658e3250f263",
+  "final_db_hash": "124e39a664b56402bcd09cb8a6a9cece6acb8462337c969799d5658e3250f263",
+  "official_score": null,
+  "note": "仅重放原始任务的参考读工具；自然语言要求未评估。",
+  "statistics": {
+    "num_flights": 300,
+    "num_flights_instances": 9000,
+    "num_users": 500,
+    "num_reservations": 2000
+  },
+  "source_revision": "37199f36924c8896f5e048360691f8476cd89ba1",
+  "worker_sha256": "5640a2140a1ce5db2d731a111177a035468f943e3a668c4dd8450755419c9313",
+  "completed_utc": "2026-11-24T10:43:50.217899+00:00",
+  "elapsed_ms": 145.01,
+  "provider_requests": 0,
+  "tokens": 0,
+  "cost_cny": 0
+}

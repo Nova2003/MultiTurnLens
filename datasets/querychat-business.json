@@ -1,0 +1,598 @@
+[
+  {
+    "id": "flash-dining-multi",
+    "title": "餐厅午晚餐 · 中途改口",
+    "family": "dining",
+    "domain": "analytics",
+    "data_table": "tips",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "一条消费记录算一桌。周四午餐一共多少桌？",
+        "events": [
+          {
+            "op": "add",
+            "key": "day",
+            "value": "Thur",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "time",
+            "value": "Lunch",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。桌数为 61。"
+      },
+      {
+        "text": "其中只看非吸烟桌，有多少桌？",
+        "events": [
+          {
+            "op": "add",
+            "key": "smoker",
+            "value": "No",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。桌数为 44。"
+      },
+      {
+        "text": "日期换成周五，先沿用刚才的午餐和吸烟条件。多少桌？",
+        "events": [
+          {
+            "op": "modify",
+            "key": "day",
+            "value": "Fri",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。桌数为 1。"
+      },
+      {
+        "text": "还是周五午餐，刚才那个非吸烟限制撤掉。现在多少桌？",
+        "events": [
+          {
+            "op": "delete",
+            "key": "smoker",
+            "value": "",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。桌数为 7。"
+      }
+    ]
+  },
+  {
+    "id": "flash-dining-direct",
+    "title": "餐厅午晚餐 · 一次说全",
+    "family": "dining",
+    "domain": "analytics",
+    "data_table": "tips",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "一条消费记录算一桌。周五午餐有多少桌？吸烟与否都算。",
+        "events": [
+          {
+            "op": "add",
+            "key": "day",
+            "value": "Fri",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "time",
+            "value": "Lunch",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。桌数为 7。"
+      }
+    ]
+  },
+  {
+    "id": "flash-refund-multi",
+    "title": "电商退款订单 · 中途改口",
+    "family": "refund",
+    "domain": "analytics",
+    "data_table": "orders",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "上海已退款的订单有多少笔？",
+        "events": [
+          {
+            "op": "add",
+            "key": "city",
+            "value": "上海",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "status",
+            "value": "已退款",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 17。"
+      },
+      {
+        "text": "只看小程序下的，多少笔？",
+        "events": [
+          {
+            "op": "add",
+            "key": "channel",
+            "value": "小程序",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 7。"
+      },
+      {
+        "text": "城市换成北京，其他照旧。现在多少笔？",
+        "events": [
+          {
+            "op": "modify",
+            "key": "city",
+            "value": "北京",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 10。"
+      },
+      {
+        "text": "撤回对渠道的限制，仍按现在的城市和状态。多少笔？",
+        "events": [
+          {
+            "op": "delete",
+            "key": "channel",
+            "value": "",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 16。"
+      }
+    ]
+  },
+  {
+    "id": "flash-refund-direct",
+    "title": "电商退款订单 · 一次说全",
+    "family": "refund",
+    "domain": "analytics",
+    "data_table": "orders",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "所有渠道一起算，北京已退款的订单有多少笔？",
+        "events": [
+          {
+            "op": "add",
+            "key": "city",
+            "value": "北京",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "status",
+            "value": "已退款",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 16。"
+      }
+    ]
+  },
+  {
+    "id": "flash-threshold-multi",
+    "title": "电商金额边界 · 中途改口",
+    "family": "threshold",
+    "domain": "analytics",
+    "data_table": "orders",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "统计成都的已完成订单，金额至少200元，含200，有多少笔？",
+        "events": [
+          {
+            "op": "add",
+            "key": "city",
+            "value": "成都",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "status",
+            "value": "已完成",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "amount",
+            "value": "200",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 5。"
+      },
+      {
+        "text": "门槛降到120元，含120，其他条件照旧。多少笔？",
+        "events": [
+          {
+            "op": "modify",
+            "key": "amount",
+            "value": "120",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 7。"
+      },
+      {
+        "text": "状态换成待发货，刚才改过的门槛沿用。多少笔？",
+        "events": [
+          {
+            "op": "modify",
+            "key": "status",
+            "value": "待发货",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 13。"
+      }
+    ]
+  },
+  {
+    "id": "flash-threshold-direct",
+    "title": "电商金额边界 · 一次说全",
+    "family": "threshold",
+    "domain": "analytics",
+    "data_table": "orders",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "成都待发货且金额大于等于120元的订单有多少笔？",
+        "events": [
+          {
+            "op": "add",
+            "key": "city",
+            "value": "成都",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "status",
+            "value": "待发货",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "amount",
+            "value": "120",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。订单数为 13。"
+      }
+    ]
+  },
+  {
+    "id": "flash-support-multi",
+    "title": "客服处理队列 · 中途改口",
+    "family": "support",
+    "domain": "analytics",
+    "data_table": "tickets",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "物流组待处理的工单有多少张？",
+        "events": [
+          {
+            "op": "add",
+            "key": "team",
+            "value": "物流",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "status",
+            "value": "待处理",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 26。"
+      },
+      {
+        "text": "现在只看高优先级，有多少张？",
+        "events": [
+          {
+            "op": "add",
+            "key": "priority",
+            "value": "高",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 11。"
+      },
+      {
+        "text": "临时看一下支付组，其他条件一样。多少张？",
+        "events": [
+          {
+            "op": "modify",
+            "key": "team",
+            "value": "支付",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 7。"
+      },
+      {
+        "text": "临时查看结束，切回之前的组，只撤掉优先级限制。多少张？",
+        "events": [
+          {
+            "op": "modify",
+            "key": "team",
+            "value": "物流",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "delete",
+            "key": "priority",
+            "value": "",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 26。"
+      }
+    ]
+  },
+  {
+    "id": "flash-support-direct",
+    "title": "客服处理队列 · 一次说全",
+    "family": "support",
+    "domain": "analytics",
+    "data_table": "tickets",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "物流组所有优先级的待处理工单一共有多少张？",
+        "events": [
+          {
+            "op": "add",
+            "key": "team",
+            "value": "物流",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "status",
+            "value": "待处理",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 26。"
+      }
+    ]
+  },
+  {
+    "id": "flash-channel-multi",
+    "title": "客服来源纠正 · 中途改口",
+    "family": "channel",
+    "domain": "analytics",
+    "data_table": "tickets",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "售后组电话渠道的工单有多少张？",
+        "events": [
+          {
+            "op": "add",
+            "key": "team",
+            "value": "售后",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "source",
+            "value": "电话",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 36。"
+      },
+      {
+        "text": "只看已关闭的。多少张？",
+        "events": [
+          {
+            "op": "add",
+            "key": "status",
+            "value": "已关闭",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 23。"
+      },
+      {
+        "text": "刚才说错了，来源是在线。保留其余筛选，多少张？",
+        "events": [
+          {
+            "op": "modify",
+            "key": "source",
+            "value": "在线",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 17。"
+      }
+    ]
+  },
+  {
+    "id": "flash-channel-direct",
+    "title": "客服来源纠正 · 一次说全",
+    "family": "channel",
+    "domain": "analytics",
+    "data_table": "tickets",
+    "split": "test",
+    "difficulty": "困难",
+    "persona": "查看业务报表的运营人员",
+    "goal": "统计符合用户当前要求的记录数",
+    "turns": [
+      {
+        "text": "售后组来自在线渠道而且已关闭的工单有多少张？",
+        "events": [
+          {
+            "op": "add",
+            "key": "team",
+            "value": "售后",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "source",
+            "value": "在线",
+            "scope": "global",
+            "priority": "hard"
+          },
+          {
+            "op": "add",
+            "key": "status",
+            "value": "已关闭",
+            "scope": "global",
+            "priority": "hard"
+          }
+        ],
+        "alternatives": [
+          "query"
+        ],
+        "expected": "按本轮有效条件逐条计数。工单数为 17。"
+      }
+    ]
+  }
+]

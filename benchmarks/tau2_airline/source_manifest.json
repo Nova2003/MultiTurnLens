@@ -1,0 +1,97 @@
+{
+  "repository": "https://github.com/sierra-research/tau2-bench",
+  "tag": "v0.1.0",
+  "revision": "37199f36924c8896f5e048360691f8476cd89ba1",
+  "files": {
+    "data/tau2/domains/airline/db.json": {
+      "git_blob": "c6a1e817aa9102c5822e83affb3595acbc312701",
+      "sha256": "1af9fea6e03ca7ca15a22bb3fcaf3e351393e3fc9070b6777947da8996f7531b",
+      "bytes": 7042725
+    },
+    "LICENSE": {
+      "git_blob": "f0323a32227c1327820da33d2fb9d3338a27ac84",
+      "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+      "bytes": 1072
+    },
+    "pyproject.toml": {
+      "git_blob": "d04e91d2d2251294169a878fed48aa16cdcd7c89",
+      "sha256": "f9cb5f1414599f55e29191d2042faaa80b4a77418fe5c5c03194175ac3573f8c",
+      "bytes": 1082
+    },
+    "src/tau2/__init__.py": {
+      "git_blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "src/tau2/utils/pydantic_utils.py": {
+      "git_blob": "5c34acd8580d2481fde05352de8232184c890ae1",
+      "sha256": "0daaa10ec85f9949e88acb34da6cbf2439b0616f7846b66101dc869928fe9707",
+      "bytes": 927
+    },
+    "src/tau2/utils/__init__.py": {
+      "git_blob": "c05609078c0d0e4a5b3ae1e9cf1e820b8e6426b2",
+      "sha256": "066e48eca4b7b77d2d18c1abe9b856d61d00c3b09bd21cebd0481246bb8b48ae",
+      "bytes": 181
+    },
+    "src/tau2/utils/utils.py": {
+      "git_blob": "76d2f1fc25c07cc3ebcc9bd16832ef24bff4b428",
+      "sha256": "daebb7269f100f3aa61ad4f7e6887755444daae0a54193040bac0ee8b51fc3fb",
+      "bytes": 1473
+    },
+    "src/tau2/utils/io_utils.py": {
+      "git_blob": "a8bd9480c7c1f42ba44f47355294aae84a4628e2",
+      "sha256": "66c1559bb8b33c0be4bfef57efcc12935c320e30a403c87ad0edca7f29fbe2bc",
+      "bytes": 2756
+    },
+    "src/tau2/environment/db.py": {
+      "git_blob": "5a4122a575449d2e8f531399f77391a237b6d958",
+      "sha256": "49e12f900a8aabe62d6137a9baa1e7d471f9b3e516cf7c85fb61ecde8a65154c",
+      "bytes": 1267
+    },
+    "src/tau2/environment/toolkit.py": {
+      "git_blob": "71cbe30209350fa29fddffcf7613b03e365ae541",
+      "sha256": "ba8eb886af4cd7ede72cf0acc911253ddac811ad4571f9d4f2a4a0145d6e7fb0",
+      "bytes": 6814
+    },
+    "src/tau2/environment/__init__.py": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/tau2/environment/tool.py": {
+      "git_blob": "cf55463cbac9286f36f5b01f5c799d5b0b50da88",
+      "sha256": "6dd74021ba95a6f8dfa0971546b768b90e15b212f8f9051156ae6bcdd24b77d3",
+      "bytes": 8092
+    },
+    "src/tau2/domains/airline/tools.py": {
+      "git_blob": "adc5c09a155d82d91e2f0647682023419eaca2ea",
+      "sha256": "3987f21c286314cb48764f97052934ff4fd60e27a0b2e4a43423911adf8eaa26",
+      "bytes": 28123
+    },
+    "src/tau2/domains/airline/__init__.py": {
+      "git_blob": "fca0cd456af18fe57ff5338962704bdb2eb7b701",
+      "sha256": "48747a78fd49944aaef6f540269b5b77e558b8b996cb0f7210b80317769bc032",
+      "bytes": 19
+    },
+    "src/tau2/domains/airline/data_model.py": {
+      "git_blob": "1b65884c10349950a1fc31c8ad96a8d804e093a1",
+      "sha256": "a8083e2f590e4b9b66a65d7cd50b7a0247e4fa33d6961aaeb02e4d92488b3cff",
+      "bytes": 10402
+    },
+    "src/tau2/domains/airline/utils.py": {
+      "git_blob": "055548ffd07f82343645c79e6ea9bacf08501047",
+      "sha256": "9da26327af3d7fa94e05d48869d8b06cd8110313fc24d308993a750106b11f06",
+      "bytes": 256
+    },
+    "data/tau2/domains/airline/policy.md": {
+      "git_blob": "8098be7db3f47de943fad39d1e057ede6cc6cd04",
+      "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+      "bytes": 7676
+    },
+    "data/tau2/domains/airline/tasks.json": {
+      "git_blob": "ca8b69141e816ad140a042f16b94fc646f0acdc9",
+      "sha256": "40d692b3fca780f46b56d48b447fd8db79a653f216667b8ed7c1a88380544532",
+      "bytes": 149096
+    }
+  }
+}
