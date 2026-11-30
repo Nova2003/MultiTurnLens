@@ -6,7 +6,7 @@ MultiTurnLens 用一段会变化的对话来测试产品。比如第一轮约好
 
 ## 下载使用
 
-在 [GitHub Releases](https://github.com/Nova2003/MultiTurnLens/releases/latest) 下载 **MultiTurnLens-v0.2.0.zip**，解压到自己的文件夹。在 macOS 或 Linux 上安装 Python 3.13 或 3.14，然后在解压目录运行：
+在 [GitHub Releases](https://github.com/Nova2003/MultiTurnLens/releases/latest) 下载 **MultiTurnLens-v0.2.1.zip**，解压到自己的文件夹。在 macOS 或 Linux 上安装 Python 3.13 或 3.14，然后在解压目录运行：
 
 ```bash
 ./启动本地工作台.command
@@ -48,7 +48,7 @@ macOS 或 Linux，准备 Python 3.13 或 3.14、Node.js 22.12 或更新版本和
 
 访客首次会进入「通用助手示例」，可以免费试跑会议、快递或学习计划。新手指引从创建项目开始，带你依次认识七个页面，可跳过，也可从顶部重新打开。
 
-每个浏览器会得到独立的工作区，项目和报告保存在站主 Mac 的 `~/Library/Application Support/MultiTurnLens/guest-site/`。清除 Cookie 或更换浏览器后会进入新的工作区。固定剧本和规则演示可以免费体验。访客测试自己的产品时可接入公网 HTTPS 接口，使用远程模型模拟用户或判分时，可在「产品接入」配置自己的密钥和额度。接入凭据会保存在站主的电脑上，请使用专用测试密钥。
+每个浏览器会得到独立的工作区，项目和报告保存在站主 Mac 的 `~/Library/Application Support/MultiTurnLens/guest-site/`。清除 Cookie 或更换浏览器后会进入新的工作区。固定剧本和规则演示可以免费体验。访客测试自己的产品时可接入公网 HTTPS 接口，使用远程模型模拟用户或判分时，可在「产品接入」配置模型服务商、模型 ID 和自己的 API 密钥。工作区预算是可选的，打开后会预留每次请求可能使用的金额。支持 Chat Completions 的其他服务可自填地址。接入凭据会保存在站主的电脑上，请使用专用测试密钥。
 
 ## 验证
 

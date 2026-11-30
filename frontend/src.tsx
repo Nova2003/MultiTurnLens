@@ -525,7 +525,7 @@ function Overview({ c }: { c: Ctx }) {
     ["已完成案例", String(sum("complete")), sum("n") + " 条已记录轨迹"],
     [
       "估算运行费用",
-      mode === "http" ? "由产品端核算" : "¥" + cost.toFixed(2),
+      runs.some(r=>r.usage.cost === null) ? "见服务商账单" : mode === "http" ? "由产品端核算" : "¥" + cost.toFixed(2),
       mode === "http" ? "此连接只记录对话与业务证据" : tokens.toLocaleString() + " 个模型 token",
     ],
   ] as const;

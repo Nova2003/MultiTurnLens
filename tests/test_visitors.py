@@ -1,3 +1,4 @@
+import pytest
 import time
 
 from fastapi.testclient import TestClient
@@ -155,3 +156,33 @@ def test_compatible_evaluation_service_keeps_product_credentials_separate(tmp_pa
         assert client.post("/api/evaluation-model", json={**profile,"input_rate":None}).status_code == 422
         client.post("/api/evaluation-model", json={"key":"","limit":0}).raise_for_status()
         assert not client.get("/api/config").json()["evaluation_model"]
+
+
+def test_supplier_billing_without_prices_preserves_receipts(tmp_path, monkeypatch):
+    import httpx
+    from adapters import model
+    from backend.app import accounting, estimate_roles
+
+    monkeypatch.setenv("MULTITURNLENS_DB", str(tmp_path / "billing.sqlite"))
+    base = "https://api.openai.com/v1"
+    with TestClient(app) as client:
+        client.post("/api/evaluation-model", json={
+            "base": base, "model": "fixture", "key": "test-key"
+        }).raise_for_status()
+        assert model.cap("judge") is None
+        settings = {"budget": 0, "max_output": 100, "models": {}, "retries": 0}
+        assert estimate_roles([("judge", "api")], settings, 1)["estimated_cny"] is None
+
+        def respond(request):
+            import json
+            body = json.loads(request.content)
+            assert body["max_completion_tokens"] == 100 and "temperature" not in body
+            return httpx.Response(200, json={"choices": [{"message": {"content": "好"}}],
+                "usage": {"total_tokens": 7, "prompt_tokens": 6, "completion_tokens": 1}})
+
+        original = httpx.Client
+        monkeypatch.setattr(model.httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(respond), **kw))
+        assert model.call("judge", [], settings, "receipt", "api") == "好"
+        assert accounting("receipt") == {"cost": None, "tokens": 7, "calls": 1, "reserved": 0}
+        with pytest.raises(model.BudgetStop):
+            model.call("judge", [], {**settings, "budget": 1}, "receipt", "api")

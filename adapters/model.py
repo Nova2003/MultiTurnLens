@@ -106,6 +106,8 @@ def prices(model, mode, role="agent"):
     profile = evaluation_profile(role)
     if profile and model != profile["model"]:
         raise ModelError("所选模型与评测配置不一致，请在产品接入中设置模型和单价。")
+    if profile and profile.get("billing") == "provider":
+        return None
     if profile and profile.get("rates"):
         return tuple(profile["rates"])
     if model in rates and config(role, mode)[0] == "https://api.deepseek.com":
@@ -189,7 +191,9 @@ def _dispatch(role, messages, settings, run, mode):
     key = "" if local else api_key(role)
     if not local and not key:
         raise ModelError("尚未配置当前项目的 API 密钥")
-    inp, hit, out = prices(model, mode, role)
+    rates = prices(model, mode, role)
+    if rates is None and settings["budget"] > 0:
+        raise BudgetStop("启用人民币预算需要先在产品接入中设置评测预算和单价。")
     n = settings["max_output"]
     # UTF-8 bytes plus generous chat-template overhead; bound both context and generation.
     bound = (
@@ -197,14 +201,15 @@ def _dispatch(role, messages, settings, run, mode):
         + len(messages) * 128
         + 1024
     )
-    amount = (bound * inp + n * out) / 1e6
+    amount = (bound * rates[0] + n * rates[2]) / 1e6 if rates is not None else None
     payload = {
         "model": model,
         "messages": messages,
-        "max_tokens": n,
-        "temperature": 0,
+        ("max_completion_tokens" if base == "https://api.openai.com/v1" else "max_tokens"): n,
         "stream": False,
     }
+    if local or base == "https://api.deepseek.com":
+        payload["temperature"] = 0
     if local:
         payload["seed"] = settings.get("seed", 41)
     if not local and base == "https://api.deepseek.com":
@@ -228,7 +233,7 @@ def _dispatch(role, messages, settings, run, mode):
             content = data["choices"][0]["message"]["content"]
             if not isinstance(content, str):
                 raise ValueError("缺少文本输出")
-            charge = charge_for(usage, (inp, hit, out))
+            charge = charge_for(usage, rates) if rates is not None else None
             with db() as c:
                 c.execute(
                     "UPDATE ledger SET status='returned',cost=?,usage=?,response=? WHERE id=?",
@@ -246,7 +251,7 @@ def _dispatch(role, messages, settings, run, mode):
                 c.execute("UPDATE ledger SET status='uncertain' WHERE id=?", (entry,))
             if attempt == settings.get("retries", 0):
                 raise ModelError(
-                    f"模型请求未完成（{type(exc).__name__}），已保留费用预留"
+                    f"模型请求未完成（{type(exc).__name__}），请核对配置和服务商用量"
                 ) from None
             time.sleep(0.2)
 

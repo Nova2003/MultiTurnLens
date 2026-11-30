@@ -293,8 +293,8 @@ def accounting(run):
             "SELECT cost,reservation,usage,status FROM ledger WHERE run=?", (run,)
         ).fetchall()
     return {
-        "cost": sum(r["cost"] or 0 for r in rows),
-        "reserved": sum(r["reservation"] for r in rows if r["cost"] is None),
+        "cost": None if any(r["reservation"] is None and r["cost"] is None for r in rows) else sum(r["cost"] or 0 for r in rows),
+        "reserved": sum(r["reservation"] or 0 for r in rows if r["cost"] is None),
         "tokens": sum(
             (json.loads(r["usage"] or "{}") or {}).get("total_tokens", 0) for r in rows
         ),
@@ -583,7 +583,15 @@ def estimate_roles(roles, conf, turns):
     for role, m in roles:
         if m == "api":
             _, name = config(role, m)
-            inp, _, out = prices(conf["models"].get(role, name), m, role)
+            rates = prices(conf["models"].get(role, name), m, role)
+            if rates is None:
+                if conf["budget"] > 0:
+                    raise ValueError("此模型按服务商账单结算。启用人民币预算请先设置评测预算和单价。")
+                fees = None
+                continue
+            if fees is None:
+                continue
+            inp, _, out = rates
             fees += (
                 (2500 * inp + conf["max_output"] * out)
                 * turns
@@ -1044,7 +1052,7 @@ def studies(project: str = "travel"):
 
 class EvaluationModelAccess(BaseModel):
     key: SecretStr = Field(max_length=5000)
-    limit: float = Field(ge=0, le=10000, allow_inf_nan=False)
+    limit: float | None = Field(default=None, ge=0, le=10000, allow_inf_nan=False)
     base: str = Field(default="https://api.deepseek.com", max_length=512)
     model: str = Field(default="deepseek-flash", pattern=r"^[A-Za-z0-9._:/-]{1,120}$")
     input_rate: float | None = Field(default=None, gt=0, allow_inf_nan=False)
@@ -1058,7 +1066,7 @@ def save_evaluation_model(body: EvaluationModelAccess):
     if not key:
         workspaces.save_model_access(None)
         return {"configured": False}
-    if body.limit <= 0:
+    if body.limit is not None and body.limit <= 0:
         raise ValueError("请填写工作区累计额度。")
     base = body.base.strip().rstrip("/").removesuffix("/chat/completions").rstrip("/")
     url = urlsplit(base)
@@ -1070,7 +1078,11 @@ def save_evaluation_model(body: EvaluationModelAccess):
         raise ValueError("此处需要服务商的 Chat Completions 接口地址。")
     builtin_rates = base == "https://api.deepseek.com" and body.model in ("deepseek-flash", "deepseek-v4-pro")
     profile = {"key": key, "base": base, "model": body.model, "limit": body.limit}
-    if body.input_rate is not None and body.output_rate is not None:
+    if body.limit is None and body.input_rate is None and body.output_rate is None:
+        profile["billing"] = "provider"
+    elif body.limit is None:
+        raise ValueError("请为单价设置对应的预算上限。")
+    elif body.input_rate is not None and body.output_rate is not None:
         profile["rates"] = [body.input_rate, body.input_rate, body.output_rate]
     elif not builtin_rates or body.input_rate is not None or body.output_rate is not None:
         raise ValueError("请填写该模型每百万输入和输出 token 的人民币单价。")
@@ -1082,7 +1094,7 @@ def save_evaluation_model(body: EvaluationModelAccess):
 def configs():
     profile = workspaces.model_access()
     return {
-        "evaluation_model": {k: profile[k] for k in ("base", "model", "limit", "rates") if k in profile},
+        "evaluation_model": {k: profile[k] for k in ("base", "model", "limit", "rates", "billing") if k in profile},
         "hosted": bool(workspaces.origin()),
         "profiles": {
             m: {r: config(r, m)[1] for r in ("agent", "judge", "simulator")}

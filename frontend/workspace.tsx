@@ -194,6 +194,10 @@ const modelServices = [
   {name:"DeepSeek", base:"https://api.deepseek.com", model:"deepseek-flash"},
   {name:"阿里云百炼（通义千问）", base:"https://dashscope.aliyuncs.com/compatible-mode/v1", model:""},
   {name:"火山方舟（豆包）", base:"https://ark.cn-beijing.volces.com/api/v3", model:""},
+  {name:"Kimi（月之暗面）", base:"https://api.moonshot.cn/v1", model:""},
+  {name:"GLM（智谱）", base:"https://open.bigmodel.cn/api/paas/v4", model:""},
+  {name:"GPT（OpenAI）", base:"https://api.openai.com/v1", model:""},
+  {name:"Gemini（Google）", base:"https://generativelanguage.googleapis.com/v1beta/openai", model:""},
   {name:"其他兼容服务", base:"", model:""},
 ];
 
@@ -210,12 +214,13 @@ function EvaluationModelSettings({c}: Props) {
 
 function EvaluationModelForm({c,config,updated}: Props & {config:Data;updated:()=>void}) {
   const saved = config.evaluation_model || {};
-  const initial = saved.base ? modelServices.find(s=>s.base === saved.base) || modelServices[3] : modelServices[0];
+  const initial = saved.base ? modelServices.find(s=>s.base === saved.base) || modelServices[modelServices.length-1] : modelServices[0];
   const [service, setService] = useState(initial.name);
   const [base, setBase] = useState<string>(saved.base || initial.base);
   const [model, setModel] = useState<string>(saved.model || initial.model);
   const [key, setKey] = useState("");
   const [limit, setLimit] = useState(String(saved.limit ?? ""));
+  const [useLimit, setUseLimit] = useState(saved.limit != null);
   const [inputRate, setInputRate] = useState(String(saved.rates?.[0] ?? ""));
   const [outputRate, setOutputRate] = useState(String(saved.rates?.[2] ?? ""));
   const builtIn = base.trim().replace(/\/+$/, "") === "https://api.deepseek.com" && ["deepseek-flash","deepseek-v4-pro"].includes(model.trim());
@@ -224,30 +229,33 @@ function EvaluationModelForm({c,config,updated}: Props & {config:Data;updated:()
     setService(name); setBase(next.base); setModel(next.model); setKey(""); setInputRate(""); setOutputRate("");
   }
   async function save(clear:boolean) {
-    const data = clear ? {key:"",limit:0} : {key:key.trim(),base:base.trim(),model:model.trim(),limit:Number(limit),
-      ...(!builtIn ? {input_rate:Number(inputRate),output_rate:Number(outputRate)} : {})};
+    const data = clear ? {key:"",limit:0} : {key:key.trim(),base:base.trim(),model:model.trim(),limit:useLimit ? Number(limit) : null,
+      ...(useLimit && !builtIn ? {input_rate:Number(inputRate),output_rate:Number(outputRate)} : {})};
     await api("evaluation-model",data);
     setKey(""); updated();
   }
   return <>
     <p>在工作台选择模型提问或判分时才会调用这里的服务。被测产品继续通过自己的接口回答。</p>
-    {saved.base ? <p>当前评测模型　<b>{saved.model}</b> · 累计额度 ¥{saved.limit}</p> :
+    {saved.base ? <p>当前评测模型　<b>{saved.model}</b> · {saved.limit == null ? "费用见服务商账单" : "工作区评测预算上限 ¥"+saved.limit}</p> :
       config.key_configured && <p>当前使用本机环境配置 · {config.profiles.api.judge}</p>}
     <div className="formgrid">
       <Field label="模型服务商"><select value={service} onChange={e=>choose(e.target.value)}>
         {modelServices.map(s=><option key={s.name}>{s.name}</option>)}
       </select></Field>
       <Field label="评测模型 ID"><input maxLength={120} value={model} placeholder="填写服务商控制台中的模型或接入点 ID" onChange={e=>setModel(e.target.value)}/></Field>
-      <Field label="Chat Completions 接口地址"><input value={base} placeholder="填写服务商提供的 HTTPS 接口地址" onChange={e=>{setBase(e.target.value);setKey("");}}/></Field>
+      {service === "其他兼容服务" && <Field label="Chat Completions 接口地址"><input value={base} placeholder="填写服务商提供的 HTTPS 接口地址" onChange={e=>{setBase(e.target.value);setKey("");}}/></Field>}
       <Field label="评测服务 API Key"><input type="password" autoComplete="new-password" value={key} onChange={e=>setKey(e.target.value)}/></Field>
+    </div>
+    <label><input type="checkbox" checked={useLimit} onChange={e=>setUseLimit(e.target.checked)}/> 限制这个工作区的评测费用（可选）</label>
+    {useLimit && <><p>多次测试共用这笔预算。预计下一次请求会超出时，工作区会停止发起请求。供应商账户余额请到供应商处查看。</p><div className="formgrid">
       {!builtIn && <>
         <Field label="输入单价（元 / 百万 token）"><input type="number" min="0" step="any" value={inputRate} onChange={e=>setInputRate(e.target.value)}/></Field>
         <Field label="输出单价（元 / 百万 token）"><input type="number" min="0" step="any" value={outputRate} onChange={e=>setOutputRate(e.target.value)}/></Field>
       </>}
-      <Field label="工作区累计额度（元）"><input type="number" min="0.01" max="10000" step="0.01" value={limit} onChange={e=>setLimit(e.target.value)}/></Field>
-    </div>
-    <p>{!builtIn && "请按所选模型的最高适用单价填写，用于预留费用。"}{c.hosted ? "密钥保存在站主电脑上，请使用测试专用密钥。" : "密钥保存在本机工作区。"}实际费用以服务商账单为准。</p>
-    <div className="actions"><button disabled={c.busy || !key.trim() || !base.trim() || !model.trim() || !(Number(limit)>0 && Number(limit)<=10000) || (!builtIn && !(Number(inputRate)>0 && Number(outputRate)>0))} onClick={()=>c.run(()=>save(false),"评测模型已保存")}>保存评测模型</button>
+      <Field label="工作区评测预算上限（元）"><input type="number" min="0.01" max="10000" step="0.01" value={limit} onChange={e=>setLimit(e.target.value)}/></Field>
+    </div></>}
+    <p>{useLimit && !builtIn && "填写模型适用的最高单价，用于估算和控制预算。"}{c.hosted ? "密钥保存在站主电脑上，请使用测试专用密钥。" : "密钥保存在本机工作区。"}实际费用以服务商账单为准。</p>
+    <div className="actions"><button disabled={c.busy || !key.trim() || !base.trim() || !model.trim() || (useLimit && (!(Number(limit)>0 && Number(limit)<=10000) || (!builtIn && !(Number(inputRate)>0 && Number(outputRate)>0))))} onClick={()=>c.run(()=>save(false),"评测模型已保存")}>保存评测模型</button>
     {saved.base && <button disabled={c.busy} onClick={()=>c.run(()=>save(true),"评测模型配置已移除")}>移除配置</button>}</div>
   </>;
 }
@@ -992,7 +1000,7 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
     mode: "http", product_id: productId, judge: judgeMode === "rule" ? "rule" : "llm",
     judge_mode: judgeMode === "api" ? "api" : "local", max_output: judgeMode === "rule" ? 180 :
       Math.max(640, ...chosenCases.flatMap(s=>s.turns.map((t:Data)=>400*(t.dimensions?.length || 3)))),
-    budget: usesProjectBilling ? cfg.budget : 0,
+    budget: usesProjectBilling && (isProjectModel || profiles.data?.total_cap != null) ? cfg.budget : 0,
     sim: userMode === "script" ? "S0" : userStyle,
     ...(userMode !== "script" ? {sim_mode: userMode, sim_protocol: "session"} : {}),
     models: {...(simulatorModel && userMode !== "script" ? {simulator: simulatorModel} : {}), ...(judgeModel ? {judge: judgeModel} : {})},
@@ -1237,7 +1245,7 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
           <div className="estimate">
             <span>{isPaidQueryChat || isProjectModel ? "本次费用上限" : isExternal ? "接口费用" : "预计 API 费用"}</span>
             <b>
-              {isExternal && !isProjectModel ? "费用见服务方账单" : isPaidQueryChat || isProjectModel ? (est?.cap === null && !cfg.budget ? "不限额" : "¥" + Number(cfg.budget).toFixed(2)) : est
+              {isExternal && !isProjectModel ? "费用见服务方账单" : isPaidQueryChat || isProjectModel ? (est?.cap === null && !cfg.budget ? "不限额" : "¥" + Number(cfg.budget).toFixed(2)) : est?.estimated_cny === null ? "见服务商账单" : est
                 ? "¥" +
                   Number(est.estimated_cny).toFixed(est.estimated_cny ? 4 : 2)
                 : "—"}
@@ -1253,11 +1261,11 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
           {cfg.mode === "example" && chosenCases.some(s=>s.turns.some((t:Data)=>!t.state_field && !t.reply_equals)) &&
             <p>这组对话有些轮次需要按语意判断。示例使用固定规则，这些轮次会留给你复核。</p>}
           {isExternal && <p>用户提问　{userMode === "script" ? "固定剧本（无模型）" : (userMode === "api" ? "远程模型" : "本地模型") + " · " + (simulatorModel || "服务默认配置")}</p>}
-          {isExternal && userMode === "api" && est && <p>{userStyle === "S2" ? "远程模型只改写本轮台词，未通过检查会重试一次" : "远程提问模型会读取剧本和已有对话"}，预计提问费用 ¥{Number(est.simulator_estimated_cny).toFixed(4)}。</p>}
-          {isExternal && judgeMode === "api" && est && <p>远程评委会读取本段问答和业务要求，预计评判费用 ¥{Number(est.judge_estimated_cny).toFixed(4)}。</p>}
+          {isExternal && userMode === "api" && est && <p>{userStyle === "S2" ? "远程模型只改写本轮台词，未通过检查会重试一次" : "远程提问模型会读取剧本和已有对话"}，{est.simulator_estimated_cny == null ? "提问费用见服务商账单" : "预计提问费用 ¥"+Number(est.simulator_estimated_cny).toFixed(4)}。</p>}
+          {isExternal && judgeMode === "api" && est && <p>远程评委会读取本段问答和业务要求，{est.judge_estimated_cny == null ? "评判费用见服务商账单" : "预计评判费用 ¥"+Number(est.judge_estimated_cny).toFixed(4)}。</p>}
           {usesProjectBilling && est && (
             <div>
-              <p>{est.key_configured ? "密钥已配置" : isExternal && !isProjectModel ? "请在「产品接入」配置评测模型" : "请配置本次使用的模型密钥"} · 项目总额度 {est.cap === null ? "不限额" : "¥" + est.cap}。</p>
+              <p>{est.key_configured ? "密钥已配置" : isExternal && !isProjectModel ? "请在「产品接入」配置评测模型" : "请配置本次使用的模型密钥"} · 工作区评测预算上限 {est.cap === null ? "未设置" : "¥" + est.cap}。</p>
               {est.cap !== null && est.cap <= 0 && <p>请为本次使用的模型设置累计额度，再填写本次测试的费用上限。</p>}
               <button className="link" onClick={() => setCheck(n => n + 1)}>重新读取配置</button>
             </div>
