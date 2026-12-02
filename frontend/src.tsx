@@ -16,6 +16,7 @@ import {
   Layers3,
   ExternalLink,
   CircleHelp,
+  X,
 } from "lucide-react";
 import {
   api,
@@ -40,6 +41,7 @@ import {
   Audit,
   Fault,
 } from "./workspace";
+import { Welcome } from "./Welcome";
 import "./style.css";
 import "./diagnosis.css";
 const nav = [
@@ -89,7 +91,10 @@ function savedSelection(key: string) {
   if (legacy !== null) localStorage.setItem(current, legacy);
   return legacy;
 }
-function Main() {
+function Main({ focusOnEntry = false }: { focusOnEntry?: boolean }) {
+  const pageTitle = useRef<HTMLHeadingElement>(null);
+  const pendingFocus = useRef(focusOnEntry);
+
   const [entry] = useState(readLocation);
   const [page, setPage] = useState<string>(entry.page),
     [requestedProject, setProject] = useState(() => {
@@ -124,6 +129,12 @@ function Main() {
   const currentProject = activeProjects.find(p => p.id === requestedProject) || activeProjects.find(p => p.id === "example") || activeProjects[0];
   const project = currentProject?.id || "";
   const demo = project === "travel";
+  useEffect(() => {
+    if (pendingFocus.current && (pq.data || pq.error)) {
+      pendingFocus.current = false;
+      pageTitle.current?.focus({ preventScroll: true });
+    }
+  }, [pq.data, pq.error]);
   const [productSelection, setProductSelection] = useState<Record<string,string>>({});
   function rememberProduct(id:string) {
     setProductSelection(prev => ({...prev,[project]:id}));
@@ -143,6 +154,10 @@ function Main() {
   }
   const projectDialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const closeMenu = (restoreFocus = false) => {
+    U(false);
+    if (restoreFocus) requestAnimationFrame(() => menuButton.current?.focus());
+  };
   useEffect(() => {
     if (modal) projectDialog.current?.showModal();
   }, [modal]);
@@ -151,8 +166,7 @@ function Main() {
     const close = () => U(false);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !modal) {
-        close();
-        requestAnimationFrame(() => menuButton.current?.focus());
+        closeMenu(true);
       }
     };
     const desktop = matchMedia("(min-width: 801px)");
@@ -258,18 +272,30 @@ function Main() {
         aria-label="工作空间导航"
         className={menu ? "open" : ""}
       >
-        <div className="brand">
-          <i>
-            <Aperture size={28} />
-          </i>
-          MultiTurnLens
+        <div className="sidebar-inner">
+        <div className="brand-row">
+          <div className="brand">
+            <i>
+              <Aperture size={19} />
+            </i>
+            MultiTurnLens
+          </div>
+          <button
+            type="button"
+            className="iconbtn drawer-close"
+            aria-label="关闭导航菜单"
+            onClick={() => closeMenu(true)}
+          >
+            <X size={18} />
+          </button>
         </div>
         <div className="project-switch">
-          <span className="project-icon">
-            <Layers3 size={19} />
+          <span className="project-icon" aria-hidden="true">
+            <Layers3 size={16} />
           </span>
           <select
             aria-label="当前项目"
+            title={currentProject?.name || "当前项目"}
             value={project}
             onChange={(e) => {
               setProject(e.target.value);
@@ -308,7 +334,7 @@ function Main() {
               className={"nav " + (active[0] === key ? "on" : "")}
               onClick={() => go(key)}
             >
-              <Icon size={19} />
+              <Icon size={17} aria-hidden="true" />
               {title}
             </button>
           </React.Fragment>
@@ -317,12 +343,13 @@ function Main() {
           <span className="live" />
           {hosted ? "此浏览器的工作区" : "本地工作空间"}<span className="mono">v0.2</span>
         </div>
+        </div>
       </aside>
       {menu && (
         <button
           className="scrim"
           aria-label="关闭导航"
-          onClick={() => U(false)}
+          onClick={() => closeMenu(true)}
         />
       )}
       <main className={page + "-page"} inert={menu}>
@@ -337,13 +364,16 @@ function Main() {
           >
             <Menu size={19} />
           </button>
-          <span className="current-project">
+          <span
+            className="current-project"
+            title={currentProject?.name || "工作空间"}
+          >
             {pq.data?.find((item) => item.id === project)?.name || "工作空间"}
           </span>
-          <ChevronRight size={14} />
+          <ChevronRight size={14} aria-hidden="true" />
           <strong>{active[1]}</strong>
           <button className="guide-launch" onClick={() => {showGuide(true);go("overview");}}>
-            <CircleHelp size={16} aria-hidden="true"/>新手指引
+            <CircleHelp size={15} aria-hidden="true"/>新手指引
           </button>
           <span className="topright">
             <span className="live" />
@@ -353,7 +383,7 @@ function Main() {
         <div className="content" key={project}>
           <div className="pagehead">
             <div>
-              <h1>{active[1]}</h1>
+              <h1 ref={pageTitle} tabIndex={-1}>{active[1]}</h1>
               {page !== "diagnosis" && <p>{(!demo && customerSubtitles[active[0]]) || subtitles[active[0]]}</p>}
             </div>
             {page === "overview" && demo && (
@@ -370,7 +400,7 @@ function Main() {
             <h2>{guideCopy[active[0]][0]}</h2>
             <p>{stepIndex === 0 && project === "example" && "你现在看到的是免费的通用助手示例。"}{guideCopy[active[0]][1]}</p>
             <div className="actions">
-              {stepIndex === 0 && <button className="primary" onClick={() => {showGuide(true);P("create");}}>创建我的项目</button>}
+              {stepIndex === 0 && <button className="guide-secondary" onClick={() => {showGuide(true);P("create");}}>创建我的项目</button>}
               {stepIndex > 0 && <button onClick={() => go(nav[stepIndex-1][0])}>上一步</button>}
               {stepIndex < nav.length - 1
                 ? <button onClick={() => {showGuide(true);go(nav[stepIndex+1][0]);}}>下一步 · {nav[stepIndex+1][1]} <ChevronRight size={16}/></button>
@@ -470,20 +500,46 @@ const customerSubtitles: Record<string,string> = {
   audit:"查找一道题，选择要复核的测试记录和轮次。",
   fault:"选两次测试，看同一道题在哪一轮变好或变差。",
 };
+function runStatusTone(status: string) {
+  return status === "done"
+    ? "green"
+    : status === "error"
+      ? "red"
+      : status === "running" || status === "queued"
+        ? "accent"
+        : status === "budget_stop" || status === "paused"
+          ? "gold"
+          : "";
+}
 function ExampleOverview({c,create,touring}:{c:Ctx;create:()=>void;touring:boolean}) {
   const workbench = "#workbench?project=example&product=general-example";
   return <>
-    <Box title="通用助手（示例）">
+    <Box title="通用助手（示例）" extra={<Pill tone="accent">免费示例 · 无需密钥</Pill>}>
       <p>用会议、快递或学习计划试一次。这个助手按固定规则记便签，你可以看它在用户改口后还记得哪些条件。体验示例免费，无需密钥。</p>
+      <div className="example-hero-meta" aria-label="示例体验路径">
+        <Pill>1. 选示例或 100 道公共题库</Pill>
+        <Pill>2. 试跑单题或成组批量测试</Pill>
+        <Pill>3. 逐轮核对用户原话与判定依据</Pill>
+      </div>
       <div className="actions">
         <a className="button primary" href={workbench}>试跑示例</a>
         <a className="button" href={workbench+"&scope=batch&library=open"}>浏览公共题库</a>
         {!touring && <button onClick={create}>创建我的项目</button>}
       </div>
     </Box>
-    {!!c.runs.length && <Box title="最近的示例测试">{c.runs.slice(0,5).map(r =>
-      <p key={r.id}><button className="link" onClick={()=>{c.select(r.id);c.go("diagnosis");}}>查看逐轮记录 · {r.id}</button>　{statuses[r.status]}</p>
-    )}</Box>}
+    {!!c.runs.length && <Box title="最近的示例测试">
+      <div className="run-quick-list">
+        {c.runs.slice(0,5).map(r => (
+          <div className="run-quick-row" key={r.id}>
+            <button className="link" onClick={()=>{c.select(r.id);c.go("diagnosis");}}>查看逐轮记录 · {r.id}</button>
+            <span className="run-quick-meta">
+              <Pill tone={runStatusTone(r.status)}>{statuses[r.status]}</Pill>
+              <span>{r.stats.complete}/{r.planned} 段 · {r.recorded_turns} 轮</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </Box>}
   </>;
 }
 function CustomerOverview({c}:{c:Ctx}) {
@@ -495,12 +551,42 @@ function CustomerOverview({c}:{c:Ctx}) {
       {[[c.products.length,"已接入产品"],[c.scenarios.length,"项目场景"],[c.runs.length,"测试记录"]].map(([n,label])=>
         <div key={label} className="metric"><span>{label}</span><strong>{n}</strong></div>)}
     </div>
-    {completed > 0 && <p>本项目完整有效的 {completed} 个案例中，{passed} 个在最后一轮通过。</p>}
+    {completed > 0 && <p>本项目完整有效的 {completed} 个案例中，{passed} 个在最后一轮通过（末轮通过率 {pct(passed, completed)}）。</p>}
     <Box title={c.runs.length ? "最近测试" : "还没有测试记录"}>
-      {c.runs.length ? c.runs.slice(0,5).map(r=><p key={r.id}>
-        <button className="link" onClick={()=>{c.select(r.id); c.go("diagnosis");}}>{r.config.product_name || modes[r.config.mode]} · {r.id}</button>　{statuses[r.status]} · {r.recorded_turns} 轮
-      </p>) : <p>{!c.products.length ? "先添加产品的对话接口，然后为它创建一道业务题。" : "用自己的业务编写场景，或从模板开始。首次测试完成后，在这里查看记录。"}</p>}
-      <button className="primary" onClick={()=>c.go(step[1])}>{step[0]}</button>
+      {c.runs.length ? (
+        <div className="run-quick-list">
+          {c.runs.slice(0,5).map(r=>(
+            <div className="run-quick-row" key={r.id}>
+              <button className="link" onClick={()=>{c.select(r.id); c.go("diagnosis");}}>{r.config.product_name || modes[r.config.mode]} · {r.id}</button>
+              <span className="run-quick-meta">
+                <Pill tone={runStatusTone(r.status)}>{statuses[r.status]}</Pill>
+                <span>{r.recorded_turns} 轮</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <p>{!c.products.length ? "先添加产品的对话接口，然后为它创建一道业务题。" : "用自己的业务编写场景，或从模板开始。首次测试完成后，在这里查看记录。"}</p>
+          <div className="step-track" aria-label="项目准备进度">
+            <div className={"step-tile " + (c.products.length ? "done" : "current")}>
+              <b>1. 接入产品</b>
+              <small>{c.products.length ? `已接入 ${c.products.length} 个产品` : "填写对话接口并用两轮试聊验证"}</small>
+            </div>
+            <div className={"step-tile " + (c.scenarios.length ? "done" : c.products.length ? "current" : "")}>
+              <b>2. 准备场景</b>
+              <small>{c.scenarios.length ? `已准备 ${c.scenarios.length} 段场景` : "新建业务场景或从模板库选取"}</small>
+            </div>
+            <div className={"step-tile " + (c.products.length && c.scenarios.length ? "current" : "")}>
+              <b>3. 运行与诊断</b>
+              <small>单题或批量运行后逐轮核对证据</small>
+            </div>
+          </div>
+        </>
+      )}
+      <div className="actions">
+        <button className="primary" onClick={()=>c.go(step[1])}>{step[0]}</button>
+      </div>
     </Box>
   </>;
 }
@@ -737,4 +823,29 @@ function Overview({ c }: { c: Ctx }) {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<Main />);
+const welcomeSeen = "multiturnlens.welcome-seen";
+
+function shouldShowWelcome() {
+  return location.hash === "#welcome" || (!location.hash && !localStorage.getItem(welcomeSeen));
+}
+
+function App() {
+  const [welcome, setWelcome] = useState(shouldShowWelcome);
+  const enteredFromWelcome = useRef(false);
+
+  useEffect(() => {
+    const update = () => setWelcome(shouldShowWelcome());
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
+
+  useEffect(() => {
+    if (!welcome) localStorage.setItem(welcomeSeen, "1");
+  }, [welcome]);
+
+  return welcome
+    ? <Welcome onEnter={() => { enteredFromWelcome.current = true; }} />
+    : <Main focusOnEntry={enteredFromWelcome.current} />;
+}
+
+createRoot(document.getElementById("root")!).render(<App />);

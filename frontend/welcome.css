@@ -1,0 +1,159 @@
+@font-face {
+  font-family: "Quicksand";
+  src: url("./assets/quicksand-wordmark.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 650;
+  font-display: swap;
+}
+
+@property --welcome-iris-hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --welcome-iris-pulse {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.welcome {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(20px, 4vw, 56px);
+  background: #fdfdfc;
+}
+
+.welcome-field {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.welcome::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse clamp(190px, 28vw, 430px) 215px at center, rgb(253 253 252 / 86%) 12%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.welcome-brand {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.9rem, 2vw, 1.35rem);
+  color: var(--ink);
+  font-family: "Quicksand", var(--font-sans);
+  font-size: clamp(2.15rem, 5.7vw, 3.5rem);
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+.welcome-mark {
+  --welcome-iris-hover: 0;
+  width: clamp(3.25rem, 6vw, 3.75rem);
+  aspect-ratio: 1;
+  color: var(--accent);
+}
+
+.welcome-mark svg {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.welcome-mark-rotor {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.welcome-mark-blade {
+  --opening: calc(var(--welcome-iris-hover, 0) * var(--welcome-iris-pulse, 0));
+  transform-box: view-box;
+  transform-origin: 9.69px 8px;
+  transform: translate(calc(-1.82px * var(--opening)), calc(-3.15px * var(--opening)))
+    scaleX(calc(1 - 0.031 * var(--opening)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-mark-rotor {
+    animation: welcome-mark-turn 34s linear infinite;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .welcome-mark {
+    transition: --welcome-iris-hover 720ms cubic-bezier(0.25, 0.7, 0.35, 1);
+  }
+
+  .welcome-mark:hover {
+    --welcome-iris-hover: 1;
+  }
+
+  .welcome-mark-rotor {
+    animation: welcome-mark-turn 34s linear infinite, welcome-iris-breathe 4s ease-in-out infinite;
+  }
+}
+
+@keyframes welcome-mark-turn {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes welcome-iris-breathe {
+  0%, 100% { --welcome-iris-pulse: 0; }
+  50% { --welcome-iris-pulse: 1; }
+}
+
+.welcome-intro {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.35rem, 2.1vw, 1.85rem);
+  width: 100%;
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.welcome-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.65vw, 1.1875rem);
+  line-height: 1.6;
+  letter-spacing: 0.035em;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1.35rem, 3vw, 2rem);
+}
+
+.welcome-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding-inline: 2px;
+  font-size: 1rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.welcome-actions a:hover,
+.welcome-actions a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}

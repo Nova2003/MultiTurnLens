@@ -488,7 +488,16 @@ function ProjectEditor({c}:Props) {
         {c.scenarios.length>0 && <button onClick={()=>download("项目场景.json",c.scenarios)}>导出本项目场景</button>}
       </div>
       {!c.scenarios.length && <p>还没有场景。写下第一轮需求，再加一轮用户改口，说明产品应该保留哪些条件。</p>}
-      {c.scenarios.map(item=><button className="link" key={item.id} onClick={()=>open(item)}>{item.title} · {item.turns.length} 轮</button>)}
+      {c.scenarios.length > 0 && (
+        <div className="project-scenario-list">
+          {c.scenarios.map(item=>(
+            <button type="button" className="project-scenario-row" key={item.id} onClick={()=>open(item)}>
+              <span>{item.title}</span>
+              <Pill>{item.turns.length} 轮</Pill>
+            </button>
+          ))}
+        </div>
+      )}
       {templates && <TemplateChoices open={open}/>}
     </Box>
     {draft && <ScenarioEditor key={serial} c={c} initial={draft}/>}
@@ -498,11 +507,11 @@ function TemplateChoices({open}:{open:(s:Data)=>void}) {
   const q=useData<Data[]>("scenario-templates");
   const [topic,setTopic]=useState("");
   if(!q.data) return <Wait q={q}/>;
-  return <div className="selection"><p>选择贴近业务的模板，修改提问和预期，保存后加入本项目。</p>
+  return <div className="template-chooser"><p>选择贴近业务的模板，修改提问和预期，保存后加入本项目。</p>
     <Field label="模板话题"><select value={topic} onChange={e=>setTopic(e.target.value)}>
       <option value="">所有话题</option>{[...new Set(q.data.map(scenarioTopic))].map(group=><option key={group}>{group}</option>)}
     </select></Field>
-    <div className="template-list">{q.data.filter(t=>!topic || scenarioTopic(t)===topic).map(t=><button key={t.id} onClick={()=>open({...clone(t),id:newDialogue().id,version:1,source:"manual_candidate"})}>
+    <div className="template-list">{q.data.filter(t=>!topic || scenarioTopic(t)===topic).map(t=><button type="button" key={t.id} onClick={()=>open({...clone(t),id:newDialogue().id,version:1,source:"manual_candidate"})}>
       <span><b>{t.title}</b><small>{[scenarioTopic(t), t.turns.length+" 轮", ...(t.pressures||[])].join(" · ")}</small></span></button>)}</div></div>;
 }
 function ScenarioEditor({ c,initial }: Props & {initial?:Data}) {
@@ -1270,6 +1279,11 @@ function ProductWorkbench({ c, products }: Props & {products: Data[]}) {
               <button className="link" onClick={() => setCheck(n => n + 1)}>重新读取配置</button>
             </div>
           )}
+          {!ids.length && (
+            <p className="run-hint">
+              请在左侧至少选择 1 段对话，或打开公共模板库按话题成组加入。
+            </p>
+          )}
           {err && (
             <p className="danger" role="alert">
               {err}
@@ -1375,7 +1389,21 @@ function RunHistory({c}:Props) {
                       <small>{r.recorded_turns} 轮已保存</small>
                     </td>
                     <td>
-                      {statuses[r.status]}
+                      <Pill
+                        tone={
+                          r.status === "done"
+                            ? "green"
+                            : r.status === "error"
+                              ? "red"
+                              : r.status === "running" || r.status === "queued"
+                                ? "accent"
+                                : r.status === "paused" || r.status === "budget_stop"
+                                  ? "gold"
+                                  : ""
+                        }
+                      >
+                        {statuses[r.status]}
+                      </Pill>
                       {r.error && <small className="danger">{r.error}</small>}
                     </td>
                     <td>
@@ -1485,7 +1513,7 @@ function TraceView({ c, id, round }: Props & { id: string; round: number }) {
         <>
           <div className="band case-summary">
             <b>{[q.data.config.product_name,modes[q.data.config.mode]].filter(Boolean).join(" · ")}</b>
-            <span>
+            <span className={tr.result.first_failure ? "summary-fail" : undefined}>
               首次失败{" "}
               <strong>
                 {tr.result.first_failure
@@ -1493,14 +1521,14 @@ function TraceView({ c, id, round }: Props & { id: string; round: number }) {
                   : "—"}
               </strong>
             </span>
-            <span>
+            <span className={tr.result.verdict === "fail" ? "summary-fail" : tr.result.verdict === "pass" ? "summary-pass" : undefined}>
               末轮 <strong>{labels[tr.result.verdict]}</strong>
             </span>
             <span>
               {q.data.config.mode === "import" ? "导入对话" : "模拟用户"} <strong>{labels[tr.result.validity]}</strong>
             </span>
             {tr.result.first_failure && (
-              <span>
+              <span className={tr.result.recovered ? "summary-pass" : "summary-fail"}>
                 恢复情况{" "}
                 <strong>{tr.result.recovered ? "已恢复" : "未恢复"}</strong>
               </span>
@@ -1545,6 +1573,8 @@ function TraceView({ c, id, round }: Props & { id: string; round: number }) {
               <TurnDetail
                 key={id + "/" + idx}
                 t={t}
+                turnCount={tr.turns.length}
+                onStep={(nextRound) => c.select(id, idx, nextRound)}
                 config={q.data.config}
                 notePath={`note/${id}/${idx}`}
               />
@@ -1640,7 +1670,19 @@ function JudgeQuote({ check, turn }: { check: Data; turn: Data }) {
   };
   return <blockquote>{labels[source] ?? labels.unverified}　{quote}</blockquote>;
 }
-function TurnDetail({ t, config, notePath }: { t: Data; config: Data; notePath: string }) {
+function TurnDetail({
+  t,
+  turnCount,
+  onStep,
+  config,
+  notePath,
+}: {
+  t: Data;
+  turnCount: number;
+  onStep: (round: number) => void;
+  config: Data;
+  notePath: string;
+}) {
   const notes = useData<{ note: string }>(notePath);
   const note = notes.data?.note || "";
   const linePrefix = new RegExp("^第\\s*" + t.n + "\\s*轮[，、：:。\\s]+");
@@ -1654,8 +1696,30 @@ function TurnDetail({ t, config, notePath }: { t: Data; config: Data; notePath: 
   return (
     <article className="evidence-sheet" aria-label={"第 " + t.n + " 轮证据"}>
       <div className="evidence-meta">
-        <span>第 {String(t.n).padStart(2, "0")} 轮证据</span>
-        {verdict(decision.verdict)}
+        <div className="evidence-meta-left">
+          <span>第 {String(t.n).padStart(2, "0")} 轮证据</span>
+          {verdict(decision.verdict)}
+        </div>
+        {turnCount > 1 && (
+          <div className="evidence-pager" role="group" aria-label="切换轮次">
+            <button
+              type="button"
+              disabled={t.n <= 1}
+              onClick={() => onStep(t.n - 1)}
+            >
+              <ChevronLeft size={14} aria-hidden="true" />
+              上一轮
+            </button>
+            <button
+              type="button"
+              disabled={t.n >= turnCount}
+              onClick={() => onStep(t.n + 1)}
+            >
+              下一轮
+              <ChevronRight size={14} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
       <div className="speaker-label">用户原话 · {userSourceLabel(config, t.user_source)}</div>
       <h2 className="request-quote">{t.user}</h2>
@@ -1698,14 +1762,14 @@ function TurnDetail({ t, config, notePath }: { t: Data; config: Data; notePath: 
         {decision.uncertainty && <p>{decision.uncertainty}</p>}
         {decision.original_verdict && <p>已用当时的评委记录重新核对引文来源。原判为{labels[decision.original_verdict]}。</p>}
         {decision.model && <p>本轮评委　{decision.model.reported_model || decision.model.requested_model}</p>}
-        {decision.dimensions?.map((d:Data)=><div key={d.name}>
-          <h4>{d.name}　{verdict(d.verdict)}</h4>
+        {decision.dimensions?.map((d:Data)=><div className="decision-dimension" key={d.name}>
+          <h4>{d.name} {verdict(d.verdict)}</h4>
           <p>{d.condition || d.uncertainty}</p>
           <JudgeQuote check={d} turn={t} />
           {d.condition && d.uncertainty && <small>{d.uncertainty}</small>}
         </div>)}
         {decision.model && !decision.dimensions && decision.judge && <JudgeQuote check={decision.judge} turn={t} />}
-        <small>场景要求　{decision.criterion}</small>
+        <small className="criterion-note">场景要求　{decision.criterion}</small>
         {t.rule.checks?.length > 0 && <dl>{t.rule.checks.map((check:Data)=>
           <React.Fragment key={check.field}><dt>{check.field} · {labels[check.verdict]}</dt>
             <dd>预期 {String(check.expected)}　实际 {String(check.actual)}</dd></React.Fragment>)}</dl>}
@@ -1941,7 +2005,7 @@ function BlindPanel({ c, kind }: { c: Ctx; kind: string }) {
         </>
       )}
       {item.label && (
-        <p>
+        <p className="audit-review-banner">
           已有审核 · {item.label.reviewer} · {labels[item.label.label]} ·{" "}
           {item.label.note}
         </p>
@@ -2048,7 +2112,8 @@ export function Audit({ c }: Props) {
     eff = c.studies.efficiency;
   const [kind, K] = useState("e3");
   const [protocol, setProtocol] = useState("session");
-  if (c.project !== "travel" || !meta) return <Box title="本项目的判定复核">{c.runs.length ? <BlindPanel c={c} kind="live"/> : <Empty>完成首次测试或导入对话后，可以在这里复核判定依据。</Empty>}</Box>;
+  if (c.project !== "travel") return <Box title="本项目的判定复核">{c.runs.length ? <BlindPanel c={c} kind="live"/> : <Empty>完成首次测试或导入对话后，可以在这里复核判定依据。</Empty>}</Box>;
+  if (!meta) return <Empty>请先运行元评测实验。</Empty>;
   const m = meta.metrics;
   return (
     <>
@@ -2536,22 +2601,26 @@ function PairCompare({ c }: { c: Ctx }) {
     </div>
     {a.config.product_id && a.config.product_id === b.config.product_id && a.config.product_revision &&
       a.config.product_revision === b.config.product_revision &&
-      <p>两次沿用了同一版产品接入配置（v{a.config.product_revision}），这里比较的是两次测试记录。</p>}
-    {differentProtocol && <p>两次的模拟用户或评分方式有变化，这也可能影响判定。</p>}
+      <p className="compare-notice">两次沿用了同一版产品接入配置（v{a.config.product_revision}），这里比较的是两次测试记录。</p>}
+    {differentProtocol && <p className="compare-notice">两次的模拟用户或评分方式有变化，这也可能影响判定。</p>}
     {!data ? <Wait q={q}/> : <>
-      {!data.matched ? <section aria-label="不可比较原因"><h3>这两次测试没有可配对的题目</h3>
+      {!data.matched ? <section className="compare-empty" aria-label="不可比较原因"><h3>这两次测试没有可配对的题目</h3>
         <p>两边需要有相同版本的剧本和评分要求。题目不同，或同名题改过台词、判据，都单独保留。</p>
-        {optionsRight[0]?.common ? <button onClick={()=>select(left,optionsRight[0].run.id)}>改选有共同题的测试</button>
-          : recommended.length ? <button onClick={()=>select(recommended[0].id,recommended[1].id)}>查看一对有共同题的记录</button>
-          : <button onClick={()=>c.go("workbench")}>去工作台再测同一道题</button>}
+        {optionsRight[0]?.common ? <button className="primary" onClick={()=>select(left,optionsRight[0].run.id)}>改选有共同题的测试</button>
+          : recommended.length ? <button className="primary" onClick={()=>select(recommended[0].id,recommended[1].id)}>查看一对有共同题的记录</button>
+          : <button className="primary" onClick={()=>c.go("workbench")}>去工作台再测同一道题</button>}
       </section> : <section aria-label="对比结果">
         <h3>共同题 {data.matched} 道</h3>
         {data.eligible ? <p>两边都测完且提问有效的有 {data.eligible} 道。末轮通过数从 <b>{data.left_pass}</b> 道变为 <b>{data.right_pass}</b> 道。</p>
           : <p>这些题目前没有两边都测完且提问有效的记录。</p>}
         {data.pairs.map((p:Data)=>{
           const differences=p.rounds.filter((t:Data)=>t.left!==t.right);
+          const changeTone = p.change === "improved" ? "green" : p.change === "regressed" ? "red" : p.change === "review" ? "gold" : "";
           return <article className="compare-case" key={p.left_idx}>
-            <h4>{p.title}</h4>
+            <div className="compare-case-head">
+              <h4>{p.title}</h4>
+              <Pill tone={changeTone}>{changeLabels[p.change]}</Pill>
+            </div>
             <p>末轮 {labels[p.left.verdict]} → {labels[p.right.verdict]} · {changeLabels[p.change]}。</p>
             <details open={data.pairs.length===1 || differences.length>0}><summary>{differences.length ? differences.length+" 轮判定有变化" : p.rounds.length ? "已配对轮次的判定相同" : "暂无共同轮次"} · 查看逐轮对照</summary>
               <div className="tablewrap"><table><thead><tr><th>轮次</th><th>第一次判定</th><th>第二次判定</th><th>变化</th></tr></thead>

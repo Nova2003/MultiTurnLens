@@ -12,6 +12,7 @@ test("客户从空项目接入产品、选择会议模板、运行并切换项�
     const pageErrors:string[]=[];
     page.on("pageerror",err=>pageErrors.push(err.message));
     await page.goto("/");
+    await page.getByRole("link",{name:"进入工作台",exact:true}).click();
     await expect(page.getByLabel("当前项目")).toHaveValue("example");
     await page.getByRole("button",{name:"跳过指引"}).click();
     const nav = (s:string)=>page.getByRole("button",{name:s,exact:true}).click();

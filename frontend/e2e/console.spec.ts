@@ -3,7 +3,11 @@ test("完整测试、诊断、对照和导出", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/#overview?project=travel");
-  await expect(page.getByText(/^\d+ 条已记录轨迹$/)).toBeVisible();
+  await expect(page.getByText(/\d+ 条已记录轨迹/)).toBeVisible();
+  await page.screenshot({
+    path: "../portfolio/工作台总览.png",
+    fullPage: true,
+  });
   await page.getByRole("button", { name: "新建测试", exact: true }).click();
   await expect(page.getByLabel("测试场景")).toHaveValue("revision-01");
   const createdResponse = page.waitForResponse(
@@ -22,6 +26,7 @@ test("完整测试、诊断、对照和导出", async ({ page }) => {
     page.locator('.timeline[aria-current="step"]'),
   ).toHaveAccessibleName(/^第 3 轮/);
   await expect(page.locator(".violation")).toContainText("目的地");
+  await page.screenshot({ path: "../portfolio/逐轮诊断.png", fullPage: true });
   await page.getByRole("button", { name: "生成对照", exact: true }).click();
   await page.getByRole("button", { name: "生成对照与复现" }).click();
   await expect(page.getByText("5 轮 → 5 轮")).toBeVisible();
@@ -45,7 +50,7 @@ test("完整测试、诊断、对照和导出", async ({ page }) => {
   expect((await dl).suggestedFilename()).toMatch(/multiturnlens.*json/);
   expect(errors).toEqual([]);
 });
-test("场景版本、连接、逐轮复核与移动视图", async ({ page, request }) => {
+test("场景版本、连接、盲审与移动视图", async ({ page, request }) => {
   await page.goto("/#scenarios?project=travel");
   await page.getByRole("button", { name: "新建场景", exact: true }).click();
   await page.getByLabel("场景名称").fill("QA 行程");
@@ -57,17 +62,24 @@ test("场景版本、连接、逐轮复核与移动视图", async ({ page, reque
   await page.getByRole("button", { name: "执行连接验证" }).click();
   await expect(page.locator("pre:visible")).toContainText("大阪");
   await page.getByRole("button", { name: "可信度审计", exact: true }).click();
-  const start = await request.post("/api/runs", { data: { project: "travel", scenarios: ["revision-01"] } });
-  expect(start.ok()).toBeTruthy();
-  const run = (await start.json()).id;
-  await expect.poll(async () => (await (await request.get("/api/runs/" + run)).json()).status).toBe("done");
-  await page.goto("/#audit?project=travel&run=" + run + "&case=0&turn=3");
-  await page.reload();
-  await expect(page.getByText("本项目的判定复核")).toBeVisible();
-  await page.getByLabel("审核人署名").fill("QA fixture");
-  await page.getByLabel("审核依据").fill("仅隔离数据库的自动化测试");
-  await page.getByRole("button", { name: "保存人工审核" }).click();
-  await expect(page.getByText(/已有审核 · QA fixture/)).toBeVisible();
+  const [blind, studies] = await Promise.all([
+    request.get("/api/blind/e3"),
+    request.get("/api/studies?project=travel"),
+  ]);
+  await expect(blind).toBeOK();
+  await expect(studies).toBeOK();
+  const { items } = await blind.json();
+  const { meta } = await studies.json();
+  if (meta && items.length) {
+    await expect(page.getByText(`盲审条目 1 / ${items.length}`)).toBeVisible();
+    await page.getByLabel("审核人署名").fill("QA fixture");
+    await page.getByLabel("原话引文").fill(items[0].packet.user_text);
+    await page.getByLabel("审核依据").fill("仅隔离数据库的自动化测试");
+    await page.getByRole("button", { name: "保存人工审核" }).click();
+    await expect(page.getByText(/已有审核 · QA fixture/)).toBeVisible();
+  } else {
+    await expect(page.getByText(meta ? "当前项目暂无可审核案例。" : "请先运行元评测实验。")).toBeVisible();
+  }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(

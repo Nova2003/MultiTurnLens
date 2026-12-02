@@ -104,11 +104,20 @@ export function ProductConnections({ c }: { c: Ctx }) {
           )}
           {current && !form && (
             <>
-              <p>{current.connector === "aichat" ? "模型服务" : "产品接口"}　{current.endpoint}</p>
-              <p>回答方式　{current.model && current.model !== "default" ? current.model : "由被测产品自行回答"}</p>
+              <div className="product-summary-grid">
+                <div>
+                  <small>{current.connector === "aichat" ? "模型服务" : "产品接口"}</small>
+                  <strong>{current.endpoint}</strong>
+                </div>
+                <div>
+                  <small>回答方式</small>
+                  <strong>{current.model && current.model !== "default" ? current.model : "由被测产品自行回答"}</strong>
+                </div>
+              </div>
               <p>连接测试会发两条消息。第一条检查能否收到回复，第二条检查产品能否记住上一条里的编号。</p>
               <div className="actions">
                 <button
+                  className="primary"
                   disabled={c.busy}
                   onClick={() =>
                     c.run(async () => {
